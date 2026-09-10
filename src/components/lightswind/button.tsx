@@ -25,7 +25,8 @@ export interface ButtonOptions {
   className?: string;
 }
 
-export function buttonVariants(options: ButtonOptions = {}) {
+// Interne au composant : ne pas exporter (règle react-refresh).
+function buttonVariants(options: ButtonOptions = {}) {
   const { variant = "default", size = "default", className } = options;
   return cn(
     `inline-flex items-center justify-center gap-2 whitespace-nowrap 

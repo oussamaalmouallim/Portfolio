@@ -75,4 +75,5 @@ function Badge({
   );
 }
 
-export { Badge, badgeVariants };
+// badgeVariants reste interne : ne pas exporter (règle react-refresh).
+export { Badge };

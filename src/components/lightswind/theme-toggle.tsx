@@ -3,6 +3,14 @@ import { Moon, Sun } from "lucide-react";
 import { flushSync } from "react-dom";
 import { cn } from "@/lib/utils";
 
+/**
+ * startViewTransition n'est pas encore dans les types DOM standard :
+ * on le déclare ici plutôt que d'utiliser `any`.
+ */
+type DocumentAvecTransition = Document & {
+  startViewTransition?: (callback: () => void) => { ready: Promise<void> };
+};
+
 export type AnimationType =
   | "none"
   | "circle-spread"
@@ -99,7 +107,9 @@ export function ThemeToggle({
     const newTheme = !isDark;
 
     // Fallback for browsers that do not support View Transitions
-    if (!(document as any).startViewTransition) {
+    const documentAvecTransition = document as DocumentAvecTransition;
+
+    if (!documentAvecTransition.startViewTransition) {
       setIsDark(newTheme);
       if (newTheme) {
         document.documentElement.classList.add("dark");
@@ -110,7 +120,7 @@ export function ThemeToggle({
       return;
     }
 
-    const transition = (document as any).startViewTransition(() => {
+    const transition = documentAvecTransition.startViewTransition(() => {
       flushSync(() => {
         setIsDark(newTheme);
         if (newTheme) {
