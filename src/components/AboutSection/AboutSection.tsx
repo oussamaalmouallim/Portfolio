@@ -51,7 +51,7 @@ export const AboutSection = () => {
               transition={{ delay: i * 0.1, duration: 0.5 }}
               viewport={{ once: true }}
             >
-              <div className="absolute -right-6 -top-6 w-24 h-24 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-colors" />
+              <div className="absolute -right-6 -top-6 w-24 h-24 bg-[#8b5cf6]/10 rounded-full blur-2xl group-hover:bg-[#8b5cf6]/20 transition-colors" />
               <div className="text-primary mb-4 p-3 bg-primary/10 w-max rounded-xl">
                 {stat.icon}
               </div>

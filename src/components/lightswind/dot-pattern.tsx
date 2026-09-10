@@ -50,8 +50,10 @@ export function DotPattern({
         </defs>
         <rect width="100%" height="100%" strokeWidth={0} fill={`url(#${id})`} />
       </svg>
+      {/* Halo du fond. Teinte écrite en clair : `primary` vaut noir en thème
+          clair, ce qui posait un grand voile gris au centre du hero. */}
       {glow && (
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-primary/25 dark:bg-primary/35 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-[#8b5cf6]/25 dark:bg-[#8b5cf6]/35 blur-[120px] rounded-full pointer-events-none" />
       )}
     </div>
   );

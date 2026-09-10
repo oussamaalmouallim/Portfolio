@@ -54,7 +54,7 @@ const TestimonialsSection = () => {
             className="glass-panel p-8 rounded-3xl border border-foreground/10 flex flex-col relative overflow-hidden group hover:border-primary/30 transition-colors duration-500"
           >
             {/* Subtle glow orb */}
-            <div className="absolute -right-10 -top-10 w-32 h-32 bg-primary/10 rounded-full blur-[40px] group-hover:bg-primary/20 transition-colors duration-500 pointer-events-none" />
+            <div className="absolute -right-10 -top-10 w-32 h-32 bg-[#8b5cf6]/10 rounded-full blur-[40px] group-hover:bg-[#8b5cf6]/20 transition-colors duration-500 pointer-events-none" />
 
             {/* Badge placé dans le flux : il ne peut plus recouvrir le texte. */}
             <div className="relative z-10 mb-6 flex justify-end">

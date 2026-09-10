@@ -87,7 +87,7 @@ export const AutomationSection = () => {
         className="glass-panel rounded-[2.5rem] border border-foreground/10 p-8 md:p-12 mb-10 relative overflow-hidden"
       >
         {/* Ambient glow */}
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[32rem] h-40 bg-primary/15 blur-[90px] rounded-full pointer-events-none" />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[32rem] h-40 bg-[#8b5cf6]/15 blur-[90px] rounded-full pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-start gap-8 md:gap-0">
           {pipeline.map((step, i) => {
