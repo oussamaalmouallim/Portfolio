@@ -1,3 +1,10 @@
+@import "tailwindcss";
+
+/* Le thème sombre s'active quand la classe .dark est présente sur un parent. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import "./components/lightswind.css";
+
 /*
  * La police Geist Sans est chargée par @fontsource/geist-sans dans main.tsx.
  * Elle s'applique ici à toute la page.

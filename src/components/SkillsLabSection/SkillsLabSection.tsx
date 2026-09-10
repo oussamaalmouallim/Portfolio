@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, LayoutTemplate, Puzzle, Sparkles, Wand2, type LucideIcon } from "lucide-react";
-import { MagicCard } from "../ui/magic-card";
+import { MagicCard } from "../lightswind/magic-card";
 
 type Capability = {
   icon: LucideIcon;

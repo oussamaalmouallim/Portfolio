@@ -25,7 +25,7 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
-import { MagicCard } from "../ui/magic-card";
+import { MagicCard } from "../lightswind/magic-card";
 import { GITHUB_URL } from "../../data/contact";
 
 const GITHUB_PROFILE = GITHUB_URL;

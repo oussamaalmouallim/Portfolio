@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Code2, Cloud, FileSpreadsheet, Users, ArrowRight, type LucideIcon } from "lucide-react";
-import { MagicCard } from "../ui/magic-card";
+import { MagicCard } from "../lightswind/magic-card";
 
 type Service = {
   icon: LucideIcon;

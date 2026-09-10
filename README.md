@@ -38,6 +38,7 @@ serveur : le site est entièrement statique.
 | Tailwind CSS | 4 | styles, via `@tailwindcss/vite` |
 | Framer Motion | 12 | animations et animations pilotées par le scroll |
 | Lenis | 1.3 | défilement fluide |
+| lightswind | 3.1 | composants d'interface animés |
 | lucide-react | — | icônes |
 
 ---
@@ -50,12 +51,12 @@ src/
   main.tsx            point d'entrée
   App.tsx             ordre des sections, défilement fluide, dock flottant
   index.css           couleurs, thème clair/sombre, styles de base
-  App.css             police appliquée à toute la page
+  App.css             police et import des styles lightswind
   data/contact.ts     source unique des coordonnées (email, WhatsApp, GitHub…)
   lib/utils.ts        fusion de classes Tailwind (cn)
   components/
     <Section>/        une section du site par dossier
-    ui/               composants d'interface réutilisables (14 fichiers)
+    lightswind/       composants d'interface réutilisables (14 fichiers)
 ```
 
 Chaque section est autonome : son contenu est déclaré en haut du fichier, son
@@ -127,6 +128,8 @@ Aucune configuration serveur n'est nécessaire.
 
 ---
 
-## Auteur
+## Crédits
 
-Oussama Al Mouallim El Kanouni — contenu, données, projets et interface.
+Interface construite à partir de la bibliothèque de composants
+[lightswind](https://www.npmjs.com/package/lightswind). Contenu, données et
+projets : Oussama Al Mouallim El Kanouni.

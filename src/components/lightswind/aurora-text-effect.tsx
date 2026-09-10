@@ -38,7 +38,7 @@ export function AuroraTextEffect({
     first: "bg-cyan-400",
     second: "bg-yellow-400",
     third: "bg-green-400",
-    fourth: "bg-[#173eff]",
+    fourth: "bg-primarylw",
   },
   blurAmount = "blur-lg",
   animationSpeed = {

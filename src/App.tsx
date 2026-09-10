@@ -17,8 +17,8 @@ import ReactLenis from "lenis/react";
 import { Home, User, GraduationCap, Briefcase, FolderKanban, Send, MessageSquare, Sparkles, Workflow, Rocket } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
-import Dock from "./components/ui/dock";
-import { SmoothCursor } from "./components/ui/smooth-cursor";
+import Dock from "./components/lightswind/dock";
+import { SmoothCursor } from "./components/lightswind/smooth-cursor";
 
 function App() {
   const [showDock, setShowDock] = useState(false);

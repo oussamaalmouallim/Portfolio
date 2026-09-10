@@ -326,7 +326,7 @@ export const HangingIdCard = ({
                   </div>
                 </div>
 
-                {/* Portrait */}
+                {/* User Profile Avatar (No Lightswind Logo) */}
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/20 backdrop-blur-md mt-1 border border-white/30 shadow-md">
                   <svg className="w-8 h-8 text-white/90" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />

@@ -1,4 +1,4 @@
-import { ScrollTimeline } from "../ui/scroll-timeline";
+import { ScrollTimeline } from "../lightswind/scroll-timeline";
 import { BrainCircuit, Car, Cloud, Cpu, Wrench } from "lucide-react";
 import type { ReactNode } from "react";
 
