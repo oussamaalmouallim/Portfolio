@@ -172,10 +172,10 @@ export const HeroSection = () => {
                     loading="eager"
                   />
 
-                  {/* Brand colour grade */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-primary/18 via-transparent to-sky-400/12 pointer-events-none" />
-                  {/* Soft depth at the very bottom */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
+                  {/* Voile aux couleurs de la marque. Teinte écrite en clair :
+                      `primary` vaut noir en thème clair et blanc en sombre, ce
+                      qui posait un voile gris sur la photo. */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-[#8b5cf6]/18 via-transparent to-sky-400/12 pointer-events-none" />
                   {/* Circuit texture */}
                   <div className="absolute inset-0 opacity-[0.10] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:13px_13px] pointer-events-none" />
                   {/* Glass shine sweeping across the photo */}

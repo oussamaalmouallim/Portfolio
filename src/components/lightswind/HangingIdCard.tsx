@@ -301,7 +301,8 @@ export const HangingIdCard = ({
         </div>
 
         {/* ID Card */}
-        <div className={cn("relative rounded-[1.75rem] overflow-hidden shadow-2xl border border-foreground/15 dark:border-white/15 bg-card pointer-events-none mt-[-16px]", cardWidth)}>
+        {/* Ombre teintée à la couleur du site plutôt que l'ombre noire par défaut. */}
+        <div className={cn("relative rounded-[1.75rem] overflow-hidden shadow-[0_20px_45px_-15px_rgba(139,92,246,0.35)] border border-foreground/15 dark:border-white/15 bg-card pointer-events-none mt-[-16px]", cardWidth)}>
           {/* Punched Slot Hole for Lanyard Clip */}
           <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
             <div className="w-9 h-2.5 rounded-full bg-black/70 dark:bg-black/90 border border-white/30 shadow-inner flex items-center justify-center">

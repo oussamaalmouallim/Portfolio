@@ -38,7 +38,6 @@ serveur : le site est entièrement statique.
 | Tailwind CSS | 4 | styles, via `@tailwindcss/vite` |
 | Framer Motion | 12 | animations et animations pilotées par le scroll |
 | Lenis | 1.3 | défilement fluide |
-| lightswind | 3.1 | composants d'interface animés |
 | lucide-react | — | icônes |
 
 ---
@@ -128,8 +127,6 @@ Aucune configuration serveur n'est nécessaire.
 
 ---
 
-## Crédits
+## Auteur
 
-Interface construite à partir de la bibliothèque de composants
-[lightswind](https://www.npmjs.com/package/lightswind). Contenu, données et
-projets : Oussama Al Mouallim El Kanouni.
+Oussama Al Mouallim El Kanouni — contenu, données, projets et interface.

@@ -125,7 +125,7 @@ export const Footer = () => {
           <div className="flex items-center gap-1.5 font-medium text-center md:text-right">
             <span>© {new Date().getFullYear()} Oussama Al Mouallim El Kanouni. Crafted with</span>
             <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 inline-block" />
-            <span>& Lightswind UI</span>
+            <span>in Casablanca</span>
           </div>
         </div>
 
