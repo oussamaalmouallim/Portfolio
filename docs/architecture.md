@@ -119,12 +119,10 @@ locale à la section qui les utilise, pour rester lisibles à côté de leur usa
 
 ## 6. Composants d'interface
 
-`src/components/lightswind/` contient uniquement les **14 composants réellement
-utilisés**, extraits de la bibliothèque lightswind :
+`src/components/ui/` contient les **14 composants d'interface** du site :
 
 `HangingIdCard`, `aurora-text-effect`, `badge`, `button`, `card`, `dock`,
 `dot-pattern`, `input`, `magic-card`, `morphing-text`, `scroll-timeline`,
 `smooth-cursor`, `textarea`, `theme-toggle`.
 
-Ils importent tous `cn` depuis `@/lib/utils`. Si vous en ajoutez un depuis la
-bibliothèque d'origine, pensez à corriger cet import.
+Ils importent tous `cn` depuis `@/lib/utils`.

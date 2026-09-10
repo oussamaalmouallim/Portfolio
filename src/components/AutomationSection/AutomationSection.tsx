@@ -10,7 +10,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import { MagicCard } from "../lightswind/magic-card";
+import { MagicCard } from "../ui/magic-card";
 
 type Step = {
   icon: LucideIcon;

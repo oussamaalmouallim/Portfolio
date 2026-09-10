@@ -3,7 +3,7 @@ import { motion, AnimatePresence, type Variants, type MotionProps } from "framer
 import { Menu, X } from "lucide-react";
 import { useLenis } from "lenis/react";
 
-import { ThemeToggle } from "../lightswind/theme-toggle";
+import { ThemeToggle } from "../ui/theme-toggle";
 
 const navItems = [
   { name: "Home", href: "#hero" },

@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { Send, MapPin, Mail, Phone, Linkedin, Github } from "lucide-react";
-import { Input } from "../lightswind/input";
-import { Textarea } from "../lightswind/textarea";
-import { Button } from "../lightswind/button";
+import { Input } from "../ui/input";
+import { Textarea } from "../ui/textarea";
+import { Button } from "../ui/button";
 import {
   EMAIL,
   EMAIL_URL,

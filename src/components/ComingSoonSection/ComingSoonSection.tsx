@@ -7,7 +7,7 @@ import {
   ShoppingBag,
   type LucideIcon,
 } from "lucide-react";
-import { MagicCard } from "../lightswind/magic-card";
+import { MagicCard } from "../ui/magic-card";
 
 type ProjetAVenir = {
   title: string;

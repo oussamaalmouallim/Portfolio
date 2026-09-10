@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Github, Linkedin, Mail, Phone } from "lucide-react";
 import TechStackSection from "../TechStackSection/TechStackSection";
-import { Button } from "../lightswind/button";
-import { Badge } from "../lightswind/badge";
-import { HangingIdCard } from "../lightswind/HangingIdCard";
-import { AuroraTextEffect } from "../lightswind/aurora-text-effect";
-import { DotPattern } from "../lightswind/dot-pattern";
+import { Button } from "../ui/button";
+import { Badge } from "../ui/badge";
+import { HangingIdCard } from "../ui/HangingIdCard";
+import { AuroraTextEffect } from "../ui/aurora-text-effect";
+import { DotPattern } from "../ui/dot-pattern";
 import { EMAIL_URL, GITHUB_URL, LINKEDIN_URL, WHATSAPP_URL } from "../../data/contact";
 
 const RESUME_URL = "/CV-Oussama-Al-Mouallim-El-Kanouni.pdf";
@@ -69,7 +69,7 @@ export const HeroSection = () => {
               </span>
             </div>
 
-            {/* Dark Theme: Rich Lightswind Aurora Text Effect */}
+            {/* Thème sombre : effet aurore sur le nom */}
             <div className="hidden dark:block">
               <AuroraTextEffect
                 text="Oussama Al Mouallim"
