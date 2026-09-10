@@ -11,6 +11,7 @@ const navItems = [
   { name: "Automation", href: "#automation" },
   { name: "Skills", href: "#toolkit" },
   { name: "Projects", href: "#projects" },
+  { name: "Coming Soon", href: "#coming-soon" },
   { name: "Career", href: "#career" },
   { name: "Education", href: "#education" },
 ];

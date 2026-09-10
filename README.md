@@ -72,6 +72,7 @@ rendu en dessous. Pour modifier un texte, il n'y a qu'un fichier à ouvrir.
 | Automation & n8n | `AutomationSection` | point fort principal, pipeline animé |
 | Specialized AI Skills | `SkillsLabSection` | bénéfices des skills sur mesure |
 | Featured Projects | `ProjectsSection` | huit projets, défilement horizontal |
+| Coming Soon | `ComingSoonSection` | quatre projets en préparation |
 | Professional Experience | `CareerSection` | cinq postes, frise chronologique |
 | Academic Background | `EducationSection` | diplômes, auto-formation, compétences |
 | Mission Highlights | `TestimonialsSection` | ce qui a été livré chez chaque client |
@@ -85,6 +86,7 @@ rendu en dessous. Pour modifier un texte, il n'y a qu'un fichier à ouvrir.
 | --- | --- |
 | email, téléphone, GitHub, LinkedIn | `src/data/contact.ts` |
 | projets | tableau `projects` dans `ProjectsSection` |
+| projets en préparation | tableau `projets` dans `ComingSoonSection` |
 | expériences et technologies associées | tableau `postes` dans `CareerTimeline` |
 | diplômes et certifications | `EducationSection` |
 | compétences techniques par domaine | `SkillCategory` |
