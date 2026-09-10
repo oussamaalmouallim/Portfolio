@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { MagicCard } from "../lightswind/magic-card";
 import { GITHUB_URL } from "../../data/contact";
+import { useMobile } from "../../lib/use-mobile";
 
 const GITHUB_PROFILE = GITHUB_URL;
 
@@ -257,11 +258,13 @@ type CardProps = {
   glissement: MotionValue<number>;
   measures: Measures;
   glisse: boolean;
+  /** Layout mobile : les cartes s'empilent, pas de rail. */
+  mobile: boolean;
   isActive: boolean;
   attach: (element: HTMLElement | null) => void;
 };
 
-function ProjectCard({ project, index, glissement, measures, glisse, isActive, attach }: CardProps) {
+function ProjectCard({ project, index, glissement, measures, glisse, mobile, isActive, attach }: CardProps) {
   const Icon = project.icon;
 
   /**
@@ -290,11 +293,20 @@ function ProjectCard({ project, index, glissement, measures, glisse, isActive, a
   return (
     <motion.article
       ref={attach}
-      className="shrink-0 w-[82vw] sm:w-[24rem] lg:w-[30rem]"
+      className={
+        mobile ? "w-full" : "shrink-0 w-[82vw] sm:w-[24rem] lg:w-[30rem]"
+      }
       style={
         glisse
           ? { scale, opacity, rotateY, transformPerspective: 1400 }
           : undefined
+      }
+      // Sur mobile, chaque carte se révèle en arrivant dans l'écran.
+      initial={mobile ? { opacity: 0, y: 34 } : undefined}
+      whileInView={mobile ? { opacity: 1, y: 0 } : undefined}
+      viewport={mobile ? { once: true, amount: 0.2 } : undefined}
+      transition={
+        mobile ? { duration: 0.55, ease: [0.16, 1, 0.3, 1] } : undefined
       }
     >
       <MagicCard
@@ -420,6 +432,8 @@ export const ProjectsSection = () => {
   const cards = useRef<(HTMLElement | null)[]>([]);
   const lenis = useLenis();
 
+  const mobile = useMobile();
+
   const measures = useMeasures(rail, fenetre, contenu, pied, cards);
 
   /**
@@ -427,13 +441,13 @@ export const ProjectsSection = () => {
    * qui tient dans la hauteur. Sinon les cartes se rangent simplement, dans le
    * même ordre.
    */
-  const glisse = measures.course > 0 && measures.tient;
+  const glisse = !mobile && measures.course > 0 && measures.tient;
   /**
    * Le rail reste sur une seule ligne tant qu'on n'a pas mesuré : sans ça, la
    * toute première passe mesurerait des cartes déjà enroulées, et la course
    * serait fausse. On ne range en grille qu'une fois la décision prise.
    */
-  const enRail = glisse || measures.centres.length === 0;
+  const enRail = glisse || (!mobile && measures.centres.length === 0);
   /** Ce que le parcours coûte en défilement, pause de fin comprise. */
   const parcours = Math.round(measures.course * ALLONGE);
   const defilement = glisse ? parcours + measures.pause : 0;
@@ -533,9 +547,13 @@ export const ProjectsSection = () => {
               <div ref={fenetre} className="w-full">
                 <motion.div
                   ref={rail}
-                  className={`flex items-stretch gap-6 ${
-                    enRail ? "w-max" : "w-full flex-wrap justify-center"
-                  }`}
+                  className={
+                    mobile
+                      ? "flex flex-col items-stretch gap-6 w-full"
+                      : `flex items-stretch gap-6 ${
+                          enRail ? "w-max" : "w-full flex-wrap justify-center"
+                        }`
+                  }
                   style={glisse ? { x: glissement } : undefined}
                 >
                   {projects.map((project, i) => (
@@ -546,6 +564,7 @@ export const ProjectsSection = () => {
                       glissement={glissement}
                       measures={measures}
                       glisse={glisse}
+                      mobile={mobile}
                       isActive={i === active}
                       attach={(element) => {
                         cards.current[i] = element;

@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect, useCallback, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useMobile } from "@/lib/use-mobile";
 
 // ─── Physics constants ────────────────────────────────────────────────────────
 const SPRING_K = 0;          // Real pendulum relies on gravity
@@ -182,6 +183,12 @@ export const HangingIdCard = ({
   const prevAngleRef = useRef<number>(0);
   const isDraggingRef= useRef(false);
 
+  /**
+   * Sur mobile la carte est figée : le doigt sert à faire défiler la page,
+   * pas à balancer le pendule.
+   */
+  const mobile = useMobile();
+
   const [angle, setAngle] = useState(0);
   const [, setIsDragState] = useState(false);
   const dragStartX   = useRef(0);
@@ -274,7 +281,7 @@ export const HangingIdCard = ({
   return (
     <div
       className={cn("flex flex-col items-center select-none", className)}
-      style={{ touchAction: "none" }}
+      style={{ touchAction: mobile ? "pan-y" : "none" }}
     >
       {/* Ceiling anchor pin */}
       <div
@@ -283,13 +290,16 @@ export const HangingIdCard = ({
 
       {/* The Pendulum Assembly (Rope + Lock Clip + Card) */}
       <div 
-        className="flex flex-col items-center cursor-grab active:cursor-grabbing"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onClick={onCardClick}
+        className={cn(
+          "flex flex-col items-center",
+          mobile ? "" : "cursor-grab active:cursor-grabbing"
+        )}
+        onPointerDown={mobile ? undefined : onPointerDown}
+        onPointerMove={mobile ? undefined : onPointerMove}
+        onPointerUp={mobile ? undefined : onPointerUp}
+        onClick={mobile ? undefined : onCardClick}
         style={{
-          transform: `rotate(${cardRotateDeg}deg)`,
+          transform: mobile ? "none" : `rotate(${cardRotateDeg}deg)`,
           transformOrigin: "top center",
           willChange: "transform",
           marginTop: "-6px"
@@ -381,9 +391,11 @@ export const HangingIdCard = ({
       </div>
 
       {/* Drag hint */}
-      <p className="mt-8 text-[11px] text-zinc-400 dark:text-zinc-600 font-medium select-none pointer-events-none">
-        Drag or click the card
-      </p>
+      {!mobile && (
+        <p className="mt-8 text-[11px] text-zinc-400 dark:text-zinc-600 font-medium select-none pointer-events-none">
+          Drag or click the card
+        </p>
+      )}
     </div>
   );
 };
