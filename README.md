@@ -1,132 +1,129 @@
 # Portfolio — Oussama Al Mouallim El Kanouni
 
-Portfolio personnel d'un **Cloud Solutions & AI Automation Engineer** : automatisation
-n8n, développement full-stack, traitement de données et déploiement cloud.
+Mon portfolio personnel. Une page unique qui présente ce que je fais :
+automatisation n8n, développement full-stack, traitement de données et
+déploiement cloud.
 
-Site à page unique, animé, responsive, en thème clair ou sombre.
+Thème clair et sombre, animations au défilement, responsive.
 
 ---
 
-## Démarrer
+## Lancer le projet
 
 ```bash
 npm install
 npm run dev
 ```
 
-Le site tourne alors sur <http://localhost:8080>.
+Le site tourne sur <http://localhost:8080>.
 
-| Commande | Rôle |
+| Commande | Ce qu'elle fait |
 | --- | --- |
-| `npm run dev` | serveur de développement, rechargement à chaud |
-| `npm run build` | vérification TypeScript puis build de production dans `dist/` |
+| `npm run dev` | serveur local, rechargement à chaud |
+| `npm run build` | vérifie les types puis construit `dist/` |
 | `npm run preview` | sert le build de production en local |
-| `npm run lint` | ESLint sur tout le projet |
+| `npm run lint` | passe ESLint sur tout le projet |
 
-Node 20 ou plus. Aucune variable d'environnement, aucune base de données, aucun
-serveur : le site est entièrement statique.
-
----
-
-## Ce qu'il y a dedans
-
-| Brique | Version | Rôle |
-| --- | --- | --- |
-| React | 19 | interface |
-| TypeScript | 5.8 | typage strict |
-| Vite | 7 | serveur de dev et build |
-| Tailwind CSS | 4 | styles, via `@tailwindcss/vite` |
-| Framer Motion | 12 | animations et animations pilotées par le scroll |
-| Lenis | 1.3 | défilement fluide |
-| lucide-react | — | icônes |
+Node 20 minimum. Pas de base de données, pas de clé d'API, pas de variable
+d'environnement : c'est un site statique.
 
 ---
 
-## Organisation des fichiers
+## Stack
+
+React 19, TypeScript, Vite 7, Tailwind CSS 4, Framer Motion pour les
+animations, Lenis pour le défilement fluide, lucide-react pour les icônes.
+
+---
+
+## Organisation
 
 ```text
-public/               images, CV, favicon — servis tels quels
+public/               photo, CV, favicon
 src/
   main.tsx            point d'entrée
   App.tsx             ordre des sections, défilement fluide, dock flottant
-  index.css           couleurs, thème clair/sombre, styles de base
-  App.css             police et import des styles lightswind
-  data/contact.ts     source unique des coordonnées (email, WhatsApp, GitHub…)
-  lib/utils.ts        fusion de classes Tailwind (cn)
+  index.css           couleurs, thème clair et sombre
+  App.css             police
+  data/contact.ts     email, WhatsApp, GitHub, LinkedIn
+  lib/utils.ts        fusion de classes Tailwind
   components/
     <Section>/        une section du site par dossier
-    lightswind/       composants d'interface réutilisables (14 fichiers)
+    lightswind/       composants d'interface réutilisables
 ```
 
-Chaque section est autonome : son contenu est déclaré en haut du fichier, son
-rendu en dessous. Pour modifier un texte, il n'y a qu'un fichier à ouvrir.
+Chaque section est un fichier autonome : les données en haut, le rendu en
+dessous. Pour changer un texte, il n'y a qu'un endroit à ouvrir.
 
-### Les sections, dans l'ordre d'affichage
+### Les sections dans l'ordre
 
-| Section | Fichier | Contenu |
-| --- | --- | --- |
-| Hero | `HeroSection` | présentation, carte d'identité, accès au CV |
-| About | `AboutSection` | parcours en quelques chiffres |
-| What I Do | `ServicesSection` | quatre domaines d'intervention |
-| Automation & n8n | `AutomationSection` | point fort principal, pipeline animé |
-| Specialized AI Skills | `SkillsLabSection` | bénéfices des skills sur mesure |
-| Featured Projects | `ProjectsSection` | huit projets, défilement horizontal |
-| Coming Soon | `ComingSoonSection` | quatre projets en préparation |
-| Professional Experience | `CareerSection` | cinq postes, frise chronologique |
-| Academic Background | `EducationSection` | diplômes, auto-formation, compétences |
-| Mission Highlights | `TestimonialsSection` | ce qui a été livré chez chaque client |
-| Let's Connect | `ContactSection` | coordonnées et formulaire |
+| Section | Dossier |
+| --- | --- |
+| Hero | `HeroSection` |
+| About | `AboutSection` |
+| What I Do | `ServicesSection` |
+| Automation & n8n | `AutomationSection` |
+| Specialized AI Skills | `SkillsLabSection` |
+| Featured Projects | `ProjectsSection` |
+| Coming Soon | `ComingSoonSection` |
+| Professional Experience | `CareerSection` |
+| Academic Background | `EducationSection` |
+| Mission Highlights | `TestimonialsSection` |
+| Let's Connect | `ContactSection` |
 
 ---
 
-## Modifier le contenu
+## Où modifier quoi
 
-| Ce que vous voulez changer | Où |
+| Pour changer | Ouvrir |
 | --- | --- |
 | email, téléphone, GitHub, LinkedIn | `src/data/contact.ts` |
-| projets | tableau `projects` dans `ProjectsSection` |
-| projets en préparation | tableau `projets` dans `ComingSoonSection` |
-| expériences et technologies associées | tableau `postes` dans `CareerTimeline` |
-| diplômes et certifications | `EducationSection` |
-| compétences techniques par domaine | `SkillCategory` |
-| CV téléchargeable | remplacer le PDF dans `public/` |
-| photo | remplacer `public/portrait.png` |
-| couleurs du thème | variables CSS en haut de `src/index.css` |
+| les projets | tableau `projects` dans `ProjectsSection` |
+| les projets à venir | tableau `projets` dans `ComingSoonSection` |
+| les expériences et leurs technologies | tableau `postes` dans `CareerTimeline` |
+| les diplômes et certifications | `EducationSection` |
+| les compétences par domaine | `SkillCategory` |
+| le CV téléchargeable | remplacer le PDF dans `public/` |
+| la photo | remplacer `public/portrait.png` |
+| les couleurs | variables en haut de `src/index.css` |
 
-Le téléphone ouvre WhatsApp, pas l'application téléphone : c'est plus direct pour
-un recruteur. Tout part de `src/data/contact.ts`.
-
----
-
-## Points techniques notables
-
-**Défilement horizontal des projets.** La section est épinglée à l'écran le temps
-que les cartes défilent latéralement, puis relâche la page. Voir
-[`docs/architecture.md`](docs/architecture.md) pour le détail du mécanisme.
-
-**`overflow-x-clip` et non `overflow-x-hidden`.** En CSS, `overflow-x: hidden`
-force `overflow-y` à `auto` et transforme l'élément en zone de défilement, ce qui
-casse tous les `position: sticky` qu'il contient. `clip` coupe le débordement sans
-créer de zone de défilement.
-
-**Thème clair et sombre.** Piloté par la classe `dark` sur `<html>`, avec des
-variables CSS définies une seule fois dans `index.css`.
+Le numéro de téléphone ouvre WhatsApp plutôt que l'application téléphone :
+un recruteur écrit plus volontiers qu'il n'appelle. Tout part de
+`src/data/contact.ts`.
 
 ---
 
-## Déploiement
+## Deux pièges à connaître
 
-Le build produit un dossier `dist/` statique, déployable tel quel sur Vercel,
-Netlify, GitHub Pages, S3 + CloudFront ou n'importe quel hébergeur de fichiers.
+**Le conteneur racine utilise `overflow-x-clip`, pas `overflow-x-hidden`.**
+En CSS, `overflow-x: hidden` force `overflow-y` à `auto` : l'élément devient
+une zone de défilement et tous les `position: sticky` qu'il contient cessent
+de fonctionner. C'est ce qui casse le défilement horizontal des projets.
 
-```bash
-npm run build
-```
+**`primary` n'est pas violet.** Dans la palette actuelle, `bg-primary` vaut
+noir en thème clair et blanc en sombre. Pour un halo ou un dégradé violet,
+écrire la teinte en clair : `bg-[#8b5cf6]`.
 
-Aucune configuration serveur n'est nécessaire.
+Le mécanisme du défilement horizontal est détaillé dans
+[`docs/architecture.md`](docs/architecture.md).
+
+---
+
+## Déployer sur Netlify
+
+Le build produit un dossier `dist/` statique.
+
+| Réglage | Valeur |
+| --- | --- |
+| Build command | `npm run build` |
+| Publish directory | `dist` |
+| Node version | 20 |
+
+Ces réglages sont déjà dans `netlify.toml` : en connectant le dépôt, Netlify
+les reprend tout seul. Chaque push sur `main` redéploie le site.
 
 ---
 
 ## Auteur
 
-Oussama Al Mouallim El Kanouni — contenu, données, projets et interface.
+Oussama Al Mouallim El Kanouni — Casablanca.

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, Phone, ArrowUp, Heart } from "lucide-react";
+import { Github, Linkedin, Mail, Phone, ArrowUp } from "lucide-react";
 import { MorphingText } from "../lightswind/morphing-text";
 import { EMAIL_URL, GITHUB_URL, LINKEDIN_URL, WHATSAPP_URL } from "../../data/contact";
 
@@ -123,9 +123,7 @@ export const Footer = () => {
 
           {/* Copyright notice */}
           <div className="flex items-center gap-1.5 font-medium text-center md:text-right">
-            <span>© {new Date().getFullYear()} Oussama Al Mouallim El Kanouni. Crafted with</span>
-            <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 inline-block" />
-            <span>in Casablanca</span>
+            <span>© {new Date().getFullYear()} Oussama Al Mouallim El Kanouni.</span>
           </div>
         </div>
 
