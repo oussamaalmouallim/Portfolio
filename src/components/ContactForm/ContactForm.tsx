@@ -30,7 +30,7 @@ const ContactForm: React.FC = () => {
       transition={{ duration: 0.5 }}
       className="w-full max-w-md mx-auto p-6 bg-background rounded-lg shadow-lg"
     >
-      <h2 className="text-2xl font-bold mb-6 text-foreground">Let's Connect</h2>
+      <h2 className="text-2xl font-bold mb-6 text-foreground">Contact Us</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label htmlFor="name" className="block text-sm font-medium text-foreground">
