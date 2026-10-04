@@ -15,11 +15,10 @@ export const LINKEDIN_URL =
 
 export const EMAIL_URL = `mailto:${EMAIL}`;
 
-// Ville affichée à l'écran ; le clic ouvre l'adresse précise dans Google Maps
+// Adresse affichée à l'écran ; le clic ouvre l'emplacement exact dans Google Maps
 // (application Maps sur téléphone, site web sur ordinateur).
-export const VILLE = "Casablanca, Morocco";
-export const ADRESSE = "Maarif, Rue Mohamed El Bahi, Casablanca, Morocco";
-export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADRESSE)}`;
+export const ADRESSE = "Maarif, Rue Mohamed El Bahi, Casablanca";
+export const MAPS_URL = "https://maps.app.goo.gl/yqdw29SwqRfBTXpw8";
 
 // À poser sur tout lien qui part vers un autre site.
 export const LIEN_EXTERNE = {
