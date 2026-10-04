@@ -5,12 +5,15 @@ import { Input } from "../lightswind/input";
 import { Textarea } from "../lightswind/textarea";
 import { Button } from "../lightswind/button";
 import {
+  ADRESSE,
   EMAIL,
   EMAIL_URL,
   GITHUB_URL,
   LIEN_EXTERNE,
   LINKEDIN_URL,
+  MAPS_URL,
   TELEPHONE,
+  VILLE,
   WHATSAPP_URL,
 } from "../../data/contact";
 
@@ -132,12 +135,17 @@ export const ContactSection = () => {
                 </div>
                 <span className="font-medium">Connect with me on LinkedIn</span>
               </a>
-              <div className="flex items-center gap-4 text-muted-foreground hover:text-primary transition-colors cursor-pointer group">
+              <a
+                href={MAPS_URL}
+                aria-label={`${ADRESSE} — Google Maps`}
+                {...LIEN_EXTERNE}
+                className="flex items-center gap-4 text-muted-foreground hover:text-primary transition-colors cursor-pointer group"
+              >
                 <div className="w-12 h-12 rounded-full glass-panel flex items-center justify-center group-hover:scale-110 transition-transform">
                   <MapPin className="w-5 h-5" />
                 </div>
-                <span className="font-medium">Casablanca, Morocco</span>
-              </div>
+                <span className="font-medium">{VILLE}</span>
+              </a>
             </div>
           </div>
 
