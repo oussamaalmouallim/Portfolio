@@ -49,10 +49,14 @@ export const ContactSection = () => {
       });
       const resultat = await reponse.json().catch(() => null);
       // FormSubmit répond 200 même en cas de refus : le verdict est dans `success`.
-      if (!reponse.ok || String(resultat?.success) !== "true") throw new Error();
+      if (!reponse.ok || String(resultat?.success) !== "true") {
+        throw new Error(resultat?.message ?? `HTTP ${reponse.status}`);
+      }
       form.reset();
       setStatut("envoye");
-    } catch {
+    } catch (erreur) {
+      // La raison exacte (activation en attente, réseau bloqué…) reste lisible dans la console.
+      console.error("Envoi du formulaire impossible :", erreur);
       setStatut("erreur");
     }
   };
