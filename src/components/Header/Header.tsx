@@ -8,12 +8,15 @@ import { ThemeToggle } from "../lightswind/theme-toggle";
 const navItems = [
   { name: "Home", href: "#hero" },
   { name: "About", href: "#about" },
+  { name: "Services", href: "#services" },
   { name: "Automation", href: "#automation" },
   { name: "Skills", href: "#toolkit" },
   { name: "Projects", href: "#projects" },
   { name: "Coming Soon", href: "#coming-soon" },
   { name: "Career", href: "#career" },
   { name: "Education", href: "#education" },
+  { name: "Highlights", href: "#testimonials" },
+  { name: "Contact", href: "#contact" },
 ];
 
 export default function Header() {
@@ -99,11 +102,11 @@ export default function Header() {
             </a>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex flex-1 justify-center">
+            <nav className="hidden xl:flex flex-1 justify-center">
               <ul className="flex space-x-8">
                 {navItems.map((item) => (
                   <motion.li key={item.name} className="relative group text-sm font-medium text-muted-foreground transition-colors">
-                    <a onClick={() => handleScrollTo(item.href)} className="cursor-pointer hover:text-foreground">
+                    <a onClick={() => handleScrollTo(item.href)} className="cursor-pointer whitespace-nowrap hover:text-foreground">
                       {item.name}
                     </a>
                     <motion.span
@@ -124,7 +127,7 @@ export default function Header() {
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="md:hidden text-foreground hover:text-primary transition-colors p-2"
+                className="xl:hidden text-foreground hover:text-primary transition-colors p-2"
               >
                 <Menu size={24} />
               </button>
@@ -141,7 +144,7 @@ export default function Header() {
                   exit: "closed",
                   variants: menuVariants,
                 } as MotionProps)}
-                className="fixed inset-0 z-40 bg-background/95 backdrop-blur-2xl md:hidden flex flex-col items-center justify-center"
+                className="fixed inset-0 z-40 bg-background/95 backdrop-blur-2xl xl:hidden flex flex-col items-center justify-center"
               >
                 <motion.button
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -156,13 +159,13 @@ export default function Header() {
 
                 <motion.ul
                   {...({ variants: listVariants } as MotionProps)}
-                  className="flex flex-col items-center justify-center h-full space-y-10"
+                  className="flex flex-col items-center justify-center h-full space-y-6"
                 >
                   {navItems.map((item) => (
                     <motion.li key={item.name} {...({ variants: itemVariants } as MotionProps)}>
                       <a
                         onClick={() => handleScrollTo(item.href)}
-                        className="text-4xl font-bold text-muted-foreground hover:text-primary hover:tracking-wider transition-all cursor-pointer"
+                        className="text-3xl font-bold text-muted-foreground hover:text-primary hover:tracking-wider transition-all cursor-pointer"
                       >
                         {item.name}
                       </a>

@@ -14,7 +14,7 @@ import TestimonialsSection from "./components/TestimonialsSection/TestimonialsSe
 import { ContactSection } from "./components/ContactSection/ContactSection";
 import { Footer } from "./components/Footer/Footer";
 import ReactLenis from "lenis/react";
-import { Home, User, GraduationCap, Briefcase, FolderKanban, Send, MessageSquare, Sparkles, Workflow, Rocket } from "lucide-react";
+import { Home, User, GraduationCap, Briefcase, FolderKanban, Send, MessageSquare, Sparkles, Workflow, Rocket, Layers } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import Dock from "./components/lightswind/dock";
@@ -53,11 +53,12 @@ function App() {
   const dockItems = [
     { icon: <Home size={20} />, label: "Home", onClick: () => scrollToSection("hero") },
     { icon: <User size={20} />, label: "About", onClick: () => scrollToSection("about") },
+    { icon: <Layers size={20} />, label: "Services", onClick: () => scrollToSection("services") },
     { icon: <Workflow size={20} />, label: "Automation", onClick: () => scrollToSection("automation") },
     { icon: <Sparkles size={20} />, label: "Skills", onClick: () => scrollToSection("toolkit") },
-    { icon: <Briefcase size={20} />, label: "Career", onClick: () => scrollToSection("career") },
     { icon: <FolderKanban size={20} />, label: "Projects", onClick: () => scrollToSection("projects") },
     { icon: <Rocket size={20} />, label: "Coming Soon", onClick: () => scrollToSection("coming-soon") },
+    { icon: <Briefcase size={20} />, label: "Career", onClick: () => scrollToSection("career") },
     { icon: <GraduationCap size={20} />, label: "Education", onClick: () => scrollToSection("education") },
     { icon: <MessageSquare size={20} />, label: "Highlights", onClick: () => scrollToSection("testimonials") },
     { icon: <Send size={20} />, label: "Contact", onClick: () => scrollToSection("contact") },

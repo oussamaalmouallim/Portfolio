@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, Phone, ArrowUp } from "lucide-react";
+import { useLenis } from "lenis/react";
 import { MorphingText } from "../lightswind/morphing-text";
 import { EMAIL_URL, GITHUB_URL, LINKEDIN_URL, WHATSAPP_URL } from "../../data/contact";
 
@@ -12,19 +13,25 @@ export const Footer = () => {
     "Oussama Al Mouallim",
   ];
 
+  const lenis = useLenis();
+
+  // Lenis pilote le défilement : passer par lui évite que les deux se contredisent.
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (lenis) lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const navLinks = [
     { name: "Home", href: "#hero" },
     { name: "About", href: "#about" },
+    { name: "Services", href: "#services" },
     { name: "Automation", href: "#automation" },
     { name: "Skills", href: "#toolkit" },
     { name: "Projects", href: "#projects" },
     { name: "Coming Soon", href: "#coming-soon" },
     { name: "Career", href: "#career" },
     { name: "Education", href: "#education" },
+    { name: "Highlights", href: "#testimonials" },
     { name: "Contact", href: "#contact" },
   ];
 
