@@ -28,6 +28,8 @@ export const Footer = () => {
     { name: "Automation", href: "#automation" },
     { name: "Skills", href: "#toolkit" },
     { name: "Projects", href: "#projects" },
+    { name: "Challenges", href: "#challenges" },
+    { name: "StackLLM", href: "#business" },
     { name: "Coming Soon", href: "#coming-soon" },
     { name: "Career", href: "#career" },
     { name: "Education", href: "#education" },

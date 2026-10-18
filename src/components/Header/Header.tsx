@@ -12,6 +12,8 @@ const navItems = [
   { name: "Automation", href: "#automation" },
   { name: "Skills", href: "#toolkit" },
   { name: "Projects", href: "#projects" },
+  { name: "Challenges", href: "#challenges" },
+  { name: "StackLLM", href: "#business" },
   { name: "Coming Soon", href: "#coming-soon" },
   { name: "Career", href: "#career" },
   { name: "Education", href: "#education" },
@@ -82,7 +84,7 @@ export default function Header() {
             {/* Logo */}
             <a
               onClick={() => handleScrollTo("#hero")}
-              className="cursor-pointer font-extrabold text-lg flex items-center gap-3 group select-none"
+              className="cursor-pointer font-extrabold text-lg flex items-center gap-3 group select-none shrink-0"
             >
               <div className="relative w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 via-primary to-sky-400 p-[1px] shadow-lg group-hover:scale-105 transition-transform duration-300">
                 <div className="w-full h-full bg-background rounded-[11px] flex items-center justify-center">
@@ -103,7 +105,7 @@ export default function Header() {
 
             {/* Desktop Navigation */}
             <nav className="hidden xl:flex flex-1 justify-center">
-              <ul className="flex space-x-8">
+              <ul className="flex space-x-4 2xl:space-x-8">
                 {navItems.map((item) => (
                   <motion.li key={item.name} className="relative group text-sm font-medium text-muted-foreground transition-colors">
                     <a onClick={() => handleScrollTo(item.href)} className="cursor-pointer whitespace-nowrap hover:text-foreground">
@@ -159,13 +161,13 @@ export default function Header() {
 
                 <motion.ul
                   {...({ variants: listVariants } as MotionProps)}
-                  className="flex flex-col items-center justify-center h-full space-y-6"
+                  className="flex flex-col items-center justify-center h-full space-y-4 sm:space-y-6"
                 >
                   {navItems.map((item) => (
                     <motion.li key={item.name} {...({ variants: itemVariants } as MotionProps)}>
                       <a
                         onClick={() => handleScrollTo(item.href)}
-                        className="text-3xl font-bold text-muted-foreground hover:text-primary hover:tracking-wider transition-all cursor-pointer"
+                        className="text-2xl sm:text-3xl font-bold text-muted-foreground hover:text-primary hover:tracking-wider transition-all cursor-pointer"
                       >
                         {item.name}
                       </a>

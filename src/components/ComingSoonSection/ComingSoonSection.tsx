@@ -1,13 +1,21 @@
 import { motion } from "framer-motion";
 import {
-  CalendarCheck,
   GraduationCap,
   Newspaper,
   Rocket,
   ShoppingBag,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 import { MagicCard } from "../lightswind/magic-card";
+
+/**
+ * Où en est le produit, sans pourcentage ni date inventés :
+ * - built : développé, mise en production en préparation ;
+ * - building : en cours de développement ;
+ * - next : prévu, le prochain sur la liste.
+ */
+type Etape = "built" | "building" | "next";
 
 type ProjetAVenir = {
   title: string;
@@ -15,38 +23,57 @@ type ProjetAVenir = {
   accent: string;
   building: string;
   value: string;
+  etape: Etape;
+  /** Libellé honnête du statut, affiché sur la ligne d'avancement. */
+  status: string;
+  /** Technologies réellement utilisées ; vide tant que rien n'est figé. */
+  stack: string[];
 };
 
 const projets: ProjetAVenir[] = [
+  {
+    title: "MySalary",
+    icon: Wallet,
+    accent: "from-emerald-500 to-teal-500",
+    building:
+      "A personal finance assistant built around the salary: what is left today, this week and this month, and when each savings goal will be reached.",
+    value:
+      "Pay cycle, fixed costs, envelopes, debts, savings goals, a yearly view and a scenario simulator — each user with a private account.",
+    etape: "built",
+    status: "Built · preparing production",
+    stack: ["React", "TypeScript", "Fastify", "Prisma", "Zod", "TanStack Query"],
+  },
+  {
+    title: "LucidNews",
+    icon: Newspaper,
+    accent: "from-sky-500 to-cyan-500",
+    building:
+      "A tech watch and IT newsletter: it monitors the sources that matter, filters out the noise, checks how reliable each story is, then summarises it in English and French.",
+    value:
+      "Every story is labelled Confirmed, Reliable, Unverified or Rumour — an unconfirmed one is always flagged as such.",
+    etape: "building",
+    status: "In development · phase 1",
+    stack: ["Python", "LLM APIs", "React", "Docker"],
+  },
   {
     title: "E-commerce Platform",
     icon: ShoppingBag,
     accent: "from-violet-500 to-purple-600",
     building: "A full-stack e-commerce platform with automation built into it, not added on top.",
     value: "Running the shop stops meaning repeating the same steps every day.",
+    etape: "building",
+    status: "In development",
+    stack: [],
   },
   {
-    title: "Tech Newsletter",
-    icon: Newspaper,
-    accent: "from-sky-500 to-cyan-500",
-    building:
-      "An automated newsletter that scrapes the web to spot what is new in tech and summarises it.",
-    value: "The watching and the writing happen on their own — what is left is the reading.",
-  },
-  {
-    title: "Education Platform",
+    title: "Teaching Platform",
     icon: GraduationCap,
     accent: "from-fuchsia-500 to-pink-500",
-    building: "A platform dedicated to education and learning.",
-    value: "Teaching material in one place, instead of scattered across files and chats.",
-  },
-  {
-    title: "Reservation Platform",
-    icon: CalendarCheck,
-    accent: "from-amber-500 to-orange-500",
-    building:
-      "A booking platform, starting from one real case: football pitches still booked by phone.",
-    value: "Designed from the start to be adapted to other agencies and other services.",
+    building: "An e-learning platform for primary, middle and high school students.",
+    value: "Lessons for every school level in one place, instead of scattered across files and chats.",
+    etape: "next",
+    status: "Next in line",
+    stack: [],
   },
 ];
 
@@ -70,14 +97,14 @@ export const ComingSoonSection = () => {
             <span className="absolute inset-0 rounded-full bg-primary animate-[soon-ping_2.4s_ease-out_infinite]" />
             <span className="relative w-2 h-2 rounded-full bg-primary" />
           </span>
-          Building next
+          StackLLM · Building next
         </span>
         <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
           Coming <span className="text-gradient-primary">Soon</span>
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-          The automations and platforms currently on my bench — what each one is being built to do,
-          and what it takes off the table once it ships.
+          The StackLLM products on my bench — what each one is built to do, and where it honestly
+          stands today. No launch dates until they are real.
         </p>
       </motion.div>
 
@@ -133,16 +160,36 @@ export const ComingSoonSection = () => {
                       </span>
                     </div>
 
-                    {/* Ligne d'avancement : un reflet qui passe, sans pourcentage inventé. */}
+                    {projet.stack.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {projet.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2 py-0.5 rounded-md bg-foreground/5 border border-foreground/10 text-[10px] font-semibold text-muted-foreground"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Ligne d'avancement : un reflet qui passe, sans pourcentage inventé.
+                        Pour un produit prévu, la ligne reste immobile. */}
                     <div className="flex items-center gap-3">
                       <span className="text-[10px] font-extrabold uppercase tracking-widest text-primary shrink-0">
-                        In the works
+                        {projet.status}
                       </span>
                       <span className="relative flex-1 h-[3px] rounded-full bg-muted/70 overflow-hidden">
-                        <span
-                          className={`absolute inset-y-0 w-1/3 rounded-full bg-gradient-to-r ${projet.accent} animate-[soon-sweep_2.8s_ease-in-out_infinite]`}
-                          style={{ animationDelay: `${i * 0.35}s` }}
-                        />
+                        {projet.etape === "next" ? (
+                          <span className={`absolute inset-y-0 left-0 w-[12%] rounded-full bg-gradient-to-r ${projet.accent} opacity-60`} />
+                        ) : (
+                          <span
+                            className={`absolute inset-y-0 rounded-full bg-gradient-to-r ${projet.accent} animate-[soon-sweep_2.8s_ease-in-out_infinite] ${
+                              projet.etape === "built" ? "w-2/3" : "w-1/3"
+                            }`}
+                            style={{ animationDelay: `${i * 0.35}s` }}
+                          />
+                        )}
                       </span>
                     </div>
                   </div>

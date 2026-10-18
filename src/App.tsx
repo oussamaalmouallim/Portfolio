@@ -7,6 +7,8 @@ import { ServicesSection } from "./components/ServicesSection/ServicesSection";
 import { AutomationSection } from "./components/AutomationSection/AutomationSection";
 import { SkillsLabSection } from "./components/SkillsLabSection/SkillsLabSection";
 import { ProjectsSection } from "./components/ProjectsSection/ProjectsSection";
+import { TechChallengesSection } from "./components/TechChallengesSection/TechChallengesSection";
+import { BusinessSection } from "./components/BusinessSection/BusinessSection";
 import { ComingSoonSection } from "./components/ComingSoonSection/ComingSoonSection";
 import { EducationSection } from "./components/EducationSection/EducationSection";
 import { CareerTimeline } from "./components/CareerSection/CareerTimeline";
@@ -14,7 +16,7 @@ import TestimonialsSection from "./components/TestimonialsSection/TestimonialsSe
 import { ContactSection } from "./components/ContactSection/ContactSection";
 import { Footer } from "./components/Footer/Footer";
 import ReactLenis from "lenis/react";
-import { Home, User, GraduationCap, Briefcase, FolderKanban, Send, MessageSquare, Sparkles, Workflow, Rocket, Layers } from "lucide-react";
+import { Home, User, GraduationCap, Briefcase, FolderKanban, Send, MessageSquare, Sparkles, Workflow, Rocket, Layers, Mountain, Store } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import Dock from "./components/lightswind/dock";
@@ -57,6 +59,8 @@ function App() {
     { icon: <Workflow size={20} />, label: "Automation", onClick: () => scrollToSection("automation") },
     { icon: <Sparkles size={20} />, label: "Skills", onClick: () => scrollToSection("toolkit") },
     { icon: <FolderKanban size={20} />, label: "Projects", onClick: () => scrollToSection("projects") },
+    { icon: <Mountain size={20} />, label: "Challenges", onClick: () => scrollToSection("challenges") },
+    { icon: <Store size={20} />, label: "StackLLM", onClick: () => scrollToSection("business") },
     { icon: <Rocket size={20} />, label: "Coming Soon", onClick: () => scrollToSection("coming-soon") },
     { icon: <Briefcase size={20} />, label: "Career", onClick: () => scrollToSection("career") },
     { icon: <GraduationCap size={20} />, label: "Education", onClick: () => scrollToSection("education") },
@@ -82,6 +86,8 @@ function App() {
           <AutomationSection />
           <SkillsLabSection />
           <ProjectsSection />
+          <TechChallengesSection />
+          <BusinessSection />
           <ComingSoonSection />
           <CareerTimeline />
           <EducationSection />

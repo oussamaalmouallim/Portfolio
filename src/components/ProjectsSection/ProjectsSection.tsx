@@ -10,26 +10,23 @@ import {
 import { useLenis } from "lenis/react";
 import {
   ArrowUpRight,
-  Bot,
-  Briefcase,
+  BookOpen,
+  Building2,
   ChevronLeft,
   ChevronRight,
-  CircuitBoard,
-  Eye,
-  FileSearch,
-  Film,
+  ClipboardList,
+  Clock,
+  ExternalLink,
   Github,
-  Home,
   Target,
   Workflow,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import { MagicCard } from "../lightswind/magic-card";
+import { BorderBeam } from "../lightswind/border-beam";
 import { GITHUB_URL } from "../../data/contact";
 import { useMobile } from "../../lib/use-mobile";
-
-const GITHUB_PROFILE = GITHUB_URL;
 
 /**
  * Le rail suit le défilement, lissé par un ressort : un cran de molette ne fait
@@ -50,109 +47,101 @@ const PORTEE = 620;
  */
 const PART_PAUSE = 1 / 3;
 
+type ProjectLink = {
+  label: string;
+  href: string;
+  /** Dépôt GitHub ou démo en ligne : l'icône et le style du bouton en dépendent. */
+  kind: "github" | "demo";
+};
+
 type Project = {
   id: number;
   title: string;
   type: string;
+  /** Entreprise pour laquelle le projet a été réalisé, s'il y en a une. */
+  client?: string;
   icon: LucideIcon;
   accent: string;
   objective: string;
   value: string;
   stack: string[];
-  link: string;
+  /** Le premier lien est le bouton principal de la carte. */
+  links: ProjectLink[];
   flagship?: boolean;
 };
+
+const REPO = `${GITHUB_URL}/`;
 
 const projects: Project[] = [
   {
     id: 1,
-    title: "LinkedIn Scraper",
-    type: "Automation workflow",
+    title: "Job Automation & LinkedIn Scraper",
+    type: "AI SaaS · Automation",
     icon: Workflow,
     accent: "from-violet-500 to-purple-600",
-    objective: "Find the relevant profiles on LinkedIn without going through them by hand.",
-    value: "Feeds prospecting and connection requests with a ready-to-use list, exported straight to Sheets.",
-    stack: ["n8n", "JavaScript", "REST API", "Google Sheets"],
-    link: GITHUB_PROFILE,
+    objective:
+      "Automate the job search: generate LinkedIn posts with AI, scrape relevant profiles, look up job offers and adapt cover letters.",
+    value:
+      "One dashboard instead of hours of manual searching — the n8n scraper feeds it and every generated post is logged.",
+    stack: ["React", "Vite", "Tailwind", "Node.js", "Express", "Prisma", "n8n", "OpenRouter"],
+    links: [
+      { label: "GitHub", href: `${REPO}job-automation-`, kind: "github" },
+      { label: "Live demo", href: "https://oussamaalmouallim.github.io/job-automation-/", kind: "demo" },
+    ],
     flagship: true,
   },
   {
     id: 2,
-    title: "Job Automation",
-    type: "Automation workflow",
-    icon: Briefcase,
+    title: "Employee Interventions Tracking System",
+    type: "Field operations",
+    client: "TIS",
+    icon: ClipboardList,
     accent: "from-sky-500 to-cyan-500",
-    objective: "Search for profiles and job offers, then automate the publishing and the process around it.",
-    value: "Removes the repetitive part of the job pipeline so the team only handles the decisions.",
-    stack: ["n8n", "REST API"],
-    link: GITHUB_PROFILE,
+    objective:
+      "Digitise on-site intervention reports: technician, client, location, type of intervention, nature of the problem and outcome.",
+    value:
+      "Reports are filled on site, summarised, saved to Supabase and exported to PDF or Excel — no more paper forms to retype.",
+    stack: ["JavaScript", "HTML", "CSS", "Supabase", "jsPDF", "SheetJS"],
+    links: [
+      { label: "GitHub", href: `${REPO}Employee-interventions-tracking-system`, kind: "github" },
+      {
+        label: "Live demo",
+        href: "https://oussamaalmouallim.github.io/Employee-interventions-tracking-system/",
+        kind: "demo",
+      },
+    ],
     flagship: true,
   },
   {
     id: 3,
-    title: "AI Chatbot",
-    type: "AI product",
-    icon: Bot,
+    title: "TIS Official Platform",
+    type: "Training & documentation",
+    client: "TIS",
+    icon: BookOpen,
     accent: "from-fuchsia-500 to-pink-500",
-    objective: "Offer a conversational interface built on Google's Generative AI API.",
-    value: "Natural, context-aware answers served through a full-stack web interface.",
-    stack: ["JavaScript", "React", "Google AI API", "Node.js"],
-    link: GITHUB_PROFILE,
+    objective:
+      "Train clients and technicians: home automation guides, installation procedures, wiring and device tutorials, FAQ and support requests.",
+    value:
+      "Access stays temporary and secure, as the company required: a new code is generated every day and emailed automatically at 7 a.m.",
+    stack: ["JavaScript", "Bootstrap", "Node.js", "Express", "Nodemailer", "Firebase"],
+    links: [
+      { label: "Platform", href: `${REPO}TIS-PLATFORM-OFFICIAL`, kind: "github" },
+      { label: "Access emails", href: `${REPO}tis-email-sendByMe`, kind: "github" },
+    ],
   },
   {
     id: 4,
-    title: "CV / Job Matching System",
-    type: "Machine learning service",
-    icon: FileSearch,
+    title: "Employee Time Tracking System",
+    type: "Workforce management",
+    client: "TIS",
+    icon: Clock,
     accent: "from-emerald-500 to-teal-500",
-    objective: "Match resumes with job descriptions through natural language processing.",
-    value: "Scores the candidate-role fit instead of leaving recruiters to read every CV.",
-    stack: ["Python", "Flask", "Machine Learning"],
-    link: GITHUB_PROFILE,
-  },
-  {
-    id: 5,
-    title: "Netflix Recommendation Engine",
-    type: "Machine learning engine",
-    icon: Film,
-    accent: "from-rose-500 to-red-500",
-    objective: "Analyse viewing patterns and preferences to suggest personalized content.",
-    value: "Turns raw viewing history into recommendations through collaborative filtering.",
-    stack: ["Python", "scikit-learn", "pandas", "NumPy"],
-    link: GITHUB_PROFILE,
-  },
-  {
-    id: 6,
-    title: "Driver Monitoring System",
-    type: "Computer vision",
-    icon: Eye,
-    accent: "from-amber-500 to-orange-500",
-    objective: "Monitor driver behaviour and alertness in real time through computer vision.",
-    value: "Built at Capgemini Engineering to enhance road safety with live detection.",
-    stack: ["Python", "MediaPipe", "AI"],
-    link: GITHUB_PROFILE,
-  },
-  {
-    id: 7,
-    title: "Smart Home Management Platform",
-    type: "Cloud platform",
-    icon: Home,
-    accent: "from-indigo-500 to-blue-600",
-    objective: "Manage connected devices from a single cloud-deployed application.",
-    value: "Secure authentication, real-time control and monitoring dashboards in one place.",
-    stack: ["AWS", "React", "Node.js"],
-    link: GITHUB_PROFILE,
-  },
-  {
-    id: 8,
-    title: "Electrical Impedance Calculator",
-    type: "Engineering tool",
-    icon: CircuitBoard,
-    accent: "from-lime-500 to-emerald-600",
-    objective: "Compute the impedance of electrical dipoles from a desktop application.",
-    value: "Handles complex circuit analysis and frequency-dependent calculations.",
-    stack: ["C++", "Circuit Analysis", "Mathematics"],
-    link: GITHUB_PROFILE,
+    objective:
+      "Replace the physical time clock with digital clock-in and clock-out, located on the job site where the team actually works.",
+    value:
+      "Attendance is followed live per employee, with a timesheet summary synced to Supabase and Google Sheets, and PDF or Excel exports.",
+    stack: ["JavaScript", "Supabase", "Geolocation API", "Google Sheets", "jsPDF", "SheetJS"],
+    links: [{ label: "GitHub", href: `${REPO}Employee-TimeTracking-System-TIS-`, kind: "github" }],
   },
 ];
 
@@ -316,6 +305,23 @@ function ProjectCard({ project, index, glissement, measures, glisse, mobile, isA
         gradientFrom="#8b5cf6"
         gradientTo="#38bdf8"
       >
+        {/* Le faisceau fait le tour de la carte au centre de la scène ; sans
+            rail, il distingue les projets phares. */}
+        {(glisse ? isActive : project.flagship) && (
+          // MagicCard place ses enfants dans son rembourrage (p-8) : on le
+          // compense pour que le faisceau suive le vrai bord de la carte.
+          <div className="pointer-events-none absolute -inset-8 rounded-[2.25rem]">
+            <BorderBeam
+              size={140}
+              duration={7}
+              colorFrom="#8b5cf6"
+              colorTo="#38bdf8"
+              beamBorderRadius={36}
+              borderThickness={1.5}
+            />
+          </div>
+        )}
+
         <div className="relative flex flex-col h-full p-5 md:p-8 gap-3.5 md:gap-5 group">
           {/* Accent glow */}
           <div
@@ -355,9 +361,16 @@ function ProjectCard({ project, index, glissement, measures, glisse, mobile, isA
 
           {/* Title + solution type */}
           <div className="relative z-10">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-muted-foreground">
-              {project.type}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[10px] font-extrabold uppercase tracking-widest text-muted-foreground">
+                {project.type}
+              </span>
+              {project.client && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-foreground/5 border border-foreground/10 text-[10px] font-bold uppercase tracking-widest text-foreground/80">
+                  <Building2 className="w-3 h-3" /> Built for {project.client}
+                </span>
+              )}
+            </div>
             <h3 className="text-xl md:text-[1.7rem] font-extrabold tracking-tight text-foreground mt-1.5 leading-tight">
               {project.title}
             </h3>
@@ -406,17 +419,31 @@ function ProjectCard({ project, index, glissement, measures, glisse, mobile, isA
             ))}
           </div>
 
-          {/* CTA */}
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative z-10 inline-flex items-center justify-center gap-2 w-full h-11 rounded-full bg-primary text-primary-foreground text-sm font-bold shadow-[0_0_20px_rgba(139,92,246,0.25)] hover:shadow-[0_0_30px_rgba(139,92,246,0.45)] hover:-translate-y-0.5 transition-all"
-          >
-            <Github className="w-4 h-4" />
-            View project
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+          {/* Liens : le premier est le bouton principal, les suivants restent
+              discrets — chacun mène au bon dépôt ou à la bonne démo. */}
+          <div className="relative z-10 flex flex-wrap gap-2">
+            {project.links.map((lien, i) => {
+              const LienIcon = lien.kind === "github" ? Github : ExternalLink;
+              return (
+                <a
+                  key={lien.href}
+                  href={lien.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} — ${lien.label}`}
+                  className={
+                    i === 0
+                      ? "inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap min-w-[8.5rem] h-11 px-5 rounded-full bg-primary text-primary-foreground text-sm font-bold shadow-[0_0_20px_rgba(139,92,246,0.25)] hover:shadow-[0_0_30px_rgba(139,92,246,0.45)] hover:-translate-y-0.5 transition-all"
+                      : "inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap min-w-[8.5rem] h-11 px-5 rounded-full glass-panel border border-foreground/15 text-foreground text-sm font-bold hover:text-primary hover:border-primary/40 hover:-translate-y-0.5 transition-all"
+                  }
+                >
+                  <LienIcon className="w-4 h-4" />
+                  {lien.label}
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              );
+            })}
+          </div>
         </div>
       </MagicCard>
     </motion.article>
@@ -502,7 +529,7 @@ export const ProjectsSection = () => {
               Featured <span className="text-gradient-primary">Projects</span>
             </h2>
             <p className="text-muted-foreground text-center md:text-left max-w-2xl text-base md:text-lg">
-              Automation workflows and full-stack solutions built to be used, not demoed.
+              Real tools built for real work — three of them for TIS, my former company.
               Keep scrolling — they come to you one by one.
             </p>
           </div>
@@ -610,7 +637,7 @@ export const ProjectsSection = () => {
                 </div>
 
                 <a
-                  href={GITHUB_PROFILE}
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full px-6 h-11 glass-panel border border-foreground/10 text-sm font-bold text-foreground hover:text-primary hover:border-primary/40 hover:-translate-y-0.5 transition-all shadow-sm"
