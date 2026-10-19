@@ -24,7 +24,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { MagicCard } from "../lightswind/magic-card";
-import { BorderBeam } from "../lightswind/border-beam";
 import { GITHUB_URL } from "../../data/contact";
 import { useMobile } from "../../lib/use-mobile";
 
@@ -80,10 +79,10 @@ const projects: Project[] = [
     icon: Workflow,
     accent: "from-violet-500 to-purple-600",
     objective:
-      "Automate the job search: generate LinkedIn posts with AI, scrape relevant profiles, look up job offers and adapt cover letters.",
+      "Generate LinkedIn posts with AI, scrape profiles, find job offers and adapt cover letters.",
     value:
-      "One dashboard instead of hours of manual searching — the n8n scraper feeds it and every generated post is logged.",
-    stack: ["React", "Vite", "Tailwind", "Node.js", "Express", "Prisma", "n8n", "OpenRouter"],
+      "One dashboard instead of hours of manual searching, fed by an n8n scraper.",
+    stack: ["React", "Node.js", "Prisma", "n8n", "OpenRouter"],
     links: [
       { label: "GitHub", href: `${REPO}job-automation-`, kind: "github" },
       { label: "Live demo", href: "https://oussamaalmouallim.github.io/job-automation-/", kind: "demo" },
@@ -98,10 +97,10 @@ const projects: Project[] = [
     icon: ClipboardList,
     accent: "from-sky-500 to-cyan-500",
     objective:
-      "Digitise on-site intervention reports: technician, client, location, type of intervention, nature of the problem and outcome.",
+      "Digitise on-site intervention reports: client, location, problem and outcome.",
     value:
-      "Reports are filled on site, summarised, saved to Supabase and exported to PDF or Excel — no more paper forms to retype.",
-    stack: ["JavaScript", "HTML", "CSS", "Supabase", "jsPDF", "SheetJS"],
+      "Filled on site, saved to Supabase, exported to PDF or Excel — no more paper.",
+    stack: ["JavaScript", "Supabase", "jsPDF", "SheetJS"],
     links: [
       { label: "GitHub", href: `${REPO}Employee-interventions-tracking-system`, kind: "github" },
       {
@@ -120,10 +119,10 @@ const projects: Project[] = [
     icon: BookOpen,
     accent: "from-fuchsia-500 to-pink-500",
     objective:
-      "Train clients and technicians: home automation guides, installation procedures, wiring and device tutorials, FAQ and support requests.",
+      "Train clients and technicians with home automation guides, tutorials and FAQ.",
     value:
-      "Access stays temporary and secure, as the company required: a new code is generated every day and emailed automatically at 7 a.m.",
-    stack: ["JavaScript", "Bootstrap", "Node.js", "Express", "Nodemailer", "Firebase"],
+      "Secure temporary access: a new code is emailed automatically every morning.",
+    stack: ["JavaScript", "Node.js", "Nodemailer", "Firebase"],
     links: [
       { label: "Platform", href: `${REPO}TIS-PLATFORM-OFFICIAL`, kind: "github" },
       { label: "Access emails", href: `${REPO}tis-email-sendByMe`, kind: "github" },
@@ -137,10 +136,10 @@ const projects: Project[] = [
     icon: Clock,
     accent: "from-emerald-500 to-teal-500",
     objective:
-      "Replace the physical time clock with digital clock-in and clock-out, located on the job site where the team actually works.",
+      "Replace the physical time clock with geolocated clock-in on job sites.",
     value:
-      "Attendance is followed live per employee, with a timesheet summary synced to Supabase and Google Sheets, and PDF or Excel exports.",
-    stack: ["JavaScript", "Supabase", "Geolocation API", "Google Sheets", "jsPDF", "SheetJS"],
+      "Live attendance per employee, synced to Supabase and Google Sheets.",
+    stack: ["JavaScript", "Supabase", "Geolocation", "Sheets"],
     links: [{ label: "GitHub", href: `${REPO}Employee-TimeTracking-System-TIS-`, kind: "github" }],
   },
 ];
@@ -305,23 +304,6 @@ function ProjectCard({ project, index, glissement, measures, glisse, mobile, isA
         gradientFrom="#8b5cf6"
         gradientTo="#38bdf8"
       >
-        {/* Le faisceau fait le tour de la carte au centre de la scène ; sans
-            rail, il distingue les projets phares. */}
-        {(glisse ? isActive : project.flagship) && (
-          // MagicCard place ses enfants dans son rembourrage (p-8) : on le
-          // compense pour que le faisceau suive le vrai bord de la carte.
-          <div className="pointer-events-none absolute -inset-8 rounded-[2.25rem]">
-            <BorderBeam
-              size={140}
-              duration={7}
-              colorFrom="#8b5cf6"
-              colorTo="#38bdf8"
-              beamBorderRadius={36}
-              borderThickness={1.5}
-            />
-          </div>
-        )}
-
         <div className="relative flex flex-col h-full p-5 md:p-8 gap-3.5 md:gap-5 group">
           {/* Accent glow */}
           <div
