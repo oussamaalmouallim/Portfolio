@@ -53,6 +53,7 @@ export const GlowingCard: React.FC<GlowingCardProps> = ({
 }) => {
   return (
     <div
+      data-hover-effect={hoverEffect ? "on" : "off"}
       className={cn(
         "relative flex-1 min-w-[14rem] p-6 rounded-2xl text-black dark:text-white",
         "bg-background border ",
@@ -181,7 +182,7 @@ export const GlowingCards: React.FC<GlowingCardsProps> = ({
               {React.Children.map(children, (child) => {
                 if (React.isValidElement<GlowingCardProps & { style?: React.CSSProperties }>(child) && child.type === GlowingCard) {
                   const cardGlowColor = child.props.glowColor || "#3b82f6";
-                  return React.cloneElement(child as React.ReactElement<any>, {
+                  return React.cloneElement(child as React.ReactElement<GlowingCardProps & { style?: React.CSSProperties }>, {
                     className: cn(
                       child.props.className,
                       "bg-opacity-15 dark:bg-opacity-15",

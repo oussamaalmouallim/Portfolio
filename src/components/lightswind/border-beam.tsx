@@ -3,7 +3,7 @@
 
 import React from "react";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
+import { motion, type Transition } from "framer-motion";
 
 interface BorderBeamProps {
   /**
@@ -29,7 +29,7 @@ interface BorderBeamProps {
   /**
    * The motion transition of the border beam.
    */
-  transition?: any;
+  transition?: Transition;
   /**
    * The class name of the border beam.
    */
@@ -121,7 +121,7 @@ export const BorderBeam = ({
           boxShadow: glowEffect,
           borderRadius: beamBorderRadius ? `${beamBorderRadius}px` : undefined,
           ...style,
-        } as any}
+        } as React.CSSProperties}
         initial={{ offsetDistance: `${initialOffset}%` }}
         animate={{
           offsetDistance: reverse
