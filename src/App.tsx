@@ -4,6 +4,7 @@ import Header from "./components/Header/Header";
 import { HeroSection } from "./components/HeroSection/HeroSection";
 import { AboutSection } from "./components/AboutSection/AboutSection";
 import { ServicesSection } from "./components/ServicesSection/ServicesSection";
+import { InfrastructureSection } from "./components/InfrastructureSection/InfrastructureSection";
 import { AutomationSection } from "./components/AutomationSection/AutomationSection";
 import { SkillsLabSection } from "./components/SkillsLabSection/SkillsLabSection";
 import { ProjectsSection } from "./components/ProjectsSection/ProjectsSection";
@@ -16,7 +17,7 @@ import TestimonialsSection from "./components/TestimonialsSection/TestimonialsSe
 import { ContactSection } from "./components/ContactSection/ContactSection";
 import { Footer } from "./components/Footer/Footer";
 import ReactLenis from "lenis/react";
-import { Home, User, GraduationCap, Briefcase, FolderKanban, Send, MessageSquare, Sparkles, Workflow, Rocket, Layers, Mountain, Store } from "lucide-react";
+import { Home, User, GraduationCap, Briefcase, FolderKanban, Send, MessageSquare, Sparkles, Workflow, Rocket, Layers, Mountain, Store, Server } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import Dock from "./components/lightswind/dock";
@@ -56,6 +57,7 @@ function App() {
     { icon: <Home size={20} />, label: "Home", onClick: () => scrollToSection("hero") },
     { icon: <User size={20} />, label: "About", onClick: () => scrollToSection("about") },
     { icon: <Layers size={20} />, label: "Services", onClick: () => scrollToSection("services") },
+    { icon: <Server size={20} />, label: "Infrastructure", onClick: () => scrollToSection("infrastructure") },
     { icon: <Workflow size={20} />, label: "Automation", onClick: () => scrollToSection("automation") },
     { icon: <Sparkles size={20} />, label: "Skills", onClick: () => scrollToSection("toolkit") },
     { icon: <FolderKanban size={20} />, label: "Projects", onClick: () => scrollToSection("projects") },
@@ -83,6 +85,7 @@ function App() {
           <HeroSection />
           <AboutSection />
           <ServicesSection />
+          <InfrastructureSection />
           <AutomationSection />
           <SkillsLabSection />
           <ProjectsSection />

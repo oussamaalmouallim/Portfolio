@@ -25,6 +25,7 @@ export const Footer = () => {
     { name: "Home", href: "#hero" },
     { name: "About", href: "#about" },
     { name: "Services", href: "#services" },
+    { name: "Infrastructure", href: "#infrastructure" },
     { name: "Automation", href: "#automation" },
     { name: "Skills", href: "#toolkit" },
     { name: "Projects", href: "#projects" },
