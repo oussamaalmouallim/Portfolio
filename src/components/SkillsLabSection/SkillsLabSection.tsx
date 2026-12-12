@@ -144,6 +144,21 @@ export const SkillsLabSection = () => {
         })}
       </div>
 
+      <motion.p
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="mt-10 mx-auto max-w-3xl text-center text-sm text-muted-foreground leading-relaxed"
+      >
+        My strongest skills so far: <span className="font-semibold text-foreground">CloneMe</span> (a whole
+        site rebuilt as a runnable project), <span className="font-semibold text-foreground">UI Stealer</span>{" "}
+        (a design image rebuilt as an interface) and{" "}
+        <span className="font-semibold text-foreground">Animation Stealer</span> (a scroll or reveal
+        behaviour reproduced exactly). There are more, and I build a new one whenever a user or a client
+        needs it.
+      </motion.p>
+
       {/* Section CTA */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}

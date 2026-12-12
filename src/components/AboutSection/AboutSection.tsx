@@ -38,6 +38,12 @@ export const AboutSection = () => {
               deployments — from PDF and Excel processing engines to no-code workflows and integrations
               with generative AI models.
             </p>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              I also run what the code runs on: at work I manage VPS hosting and platforms such as Vercel
+              and Supabase with Postgres, I develop LLM applications with RAG, and I handle our
+              applications from the specification to DevOps and pipelines — with a foundation in
+              cybersecurity to keep it all secure.
+            </p>
           </div>
         </div>
 
