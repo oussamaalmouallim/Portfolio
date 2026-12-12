@@ -57,7 +57,7 @@ function App() {
     { icon: <Home size={20} />, label: "Home", onClick: () => scrollToSection("hero") },
     { icon: <User size={20} />, label: "About", onClick: () => scrollToSection("about") },
     { icon: <Layers size={20} />, label: "Services", onClick: () => scrollToSection("services") },
-    { icon: <Server size={20} />, label: "Infrastructure", onClick: () => scrollToSection("infrastructure") },
+    { icon: <Server size={20} />, label: "Infra", onClick: () => scrollToSection("infrastructure") },
     { icon: <Workflow size={20} />, label: "Automation", onClick: () => scrollToSection("automation") },
     { icon: <Sparkles size={20} />, label: "Skills", onClick: () => scrollToSection("toolkit") },
     { icon: <FolderKanban size={20} />, label: "Projects", onClick: () => scrollToSection("projects") },

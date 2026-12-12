@@ -61,7 +61,7 @@ const enDeveloppement: Produit[] = [
     stack: ["TypeScript", "Docker", "Caddy", "CI/CD"],
   },
   {
-    title: "Teaching Platform",
+    title: "TeachMe",
     icon: GraduationCap,
     accent: "from-fuchsia-500 to-pink-500",
     summary:

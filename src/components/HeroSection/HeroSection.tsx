@@ -197,7 +197,7 @@ export const HeroSection = () => {
                   <div className="grid grid-cols-2 gap-2.5 w-full text-left bg-muted/40 p-3 rounded-xl border border-border/50">
                     <div>
                       <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">Specialty</span>
-                      <span className="font-bold text-foreground text-xs">Full-Stack, Cloud, AI &amp; DevOps</span>
+                      <span className="font-bold text-foreground text-xs">Automation, n8n &amp; DevOps</span>
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">Location</span>

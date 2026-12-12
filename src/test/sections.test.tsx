@@ -5,7 +5,7 @@ import { ComingSoonSection } from "@/components/ComingSoonSection/ComingSoonSect
 import { BusinessSection } from "@/components/BusinessSection/BusinessSection";
 import { InfrastructureSection } from "@/components/InfrastructureSection/InfrastructureSection";
 
-const PRODUITS = ["MySalary", "Job-Get", "Teaching Platform", "LucidNews", "ShopSnap", "IT Hub"];
+const PRODUITS = ["MySalary", "Job-Get", "TeachMe", "LucidNews", "ShopSnap", "IT Hub"];
 
 describe("Coming Soon", () => {
   it("affiche les six produits en deux groupes", () => {

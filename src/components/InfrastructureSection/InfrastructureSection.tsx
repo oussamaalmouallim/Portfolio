@@ -19,7 +19,7 @@ const domaines: Domaine[] = [
     icon: Server,
     title: "VPS hosting",
     text: "At work I host applications on rented VPS servers and manage them myself. StackLLM's own products will run on VPS that I rent and operate the same way.",
-    tags: ["VPS", "Docker", "Caddy"],
+    tags: ["VPS", "Rented servers", "Self-managed"],
     accent: "from-violet-500 to-purple-600",
   },
   {
@@ -40,14 +40,14 @@ const domaines: Domaine[] = [
     icon: Bot,
     title: "LLMs with RAG",
     text: "At work I develop LLM applications with retrieval-augmented generation (RAG), so the model answers from the company's own data and not from memory alone.",
-    tags: ["LLM", "RAG", "Python"],
+    tags: ["LLM", "RAG"],
     accent: "from-fuchsia-500 to-pink-500",
   },
   {
     icon: GitBranch,
     title: "DevOps, end to end",
     text: "At work I take our applications from the specification to production: reading the requirements, developing, then DevOps and the delivery pipelines that run the infrastructure.",
-    tags: ["CI/CD", "Docker", "Pipelines"],
+    tags: ["Specification", "DevOps", "Pipelines"],
     accent: "from-indigo-500 to-blue-500",
   },
   {
