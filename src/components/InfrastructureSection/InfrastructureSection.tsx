@@ -19,7 +19,7 @@ const domaines: Domaine[] = [
     icon: Server,
     title: "VPS hosting",
     text: "At work I host applications on rented VPS servers and manage them myself. StackLLM's own products will run on VPS that I rent and operate the same way.",
-    tags: ["VPS", "Rented servers", "Self-managed"],
+    tags: ["VPS", "Docker", "Nginx", "Caddy", "Reverse proxy"],
     accent: "from-violet-500 to-purple-600",
   },
   {
@@ -40,21 +40,21 @@ const domaines: Domaine[] = [
     icon: Bot,
     title: "LLMs with RAG",
     text: "At work I develop LLM applications with retrieval-augmented generation (RAG), so the model answers from the company's own data and not from memory alone.",
-    tags: ["LLM", "RAG"],
+    tags: ["LLM", "RAG", "Embeddings", "pgvector"],
     accent: "from-fuchsia-500 to-pink-500",
   },
   {
     icon: GitBranch,
     title: "DevOps, end to end",
     text: "At work I take our applications from the specification to production: reading the requirements, developing, then DevOps and the delivery pipelines that run the infrastructure.",
-    tags: ["Specification", "DevOps", "Pipelines"],
+    tags: ["CI/CD", "Docker Compose", "Kubernetes", "Pipelines"],
     accent: "from-indigo-500 to-blue-500",
   },
   {
     icon: ShieldCheck,
     title: "Security foundations",
     text: "I have a foundation in cybersecurity: I know the main types of attacks, and how to secure an infrastructure or a codebase against them.",
-    tags: ["Attack types", "Infrastructure hardening", "Secure code"],
+    tags: ["OWASP Top 10", "HTTPS/TLS", "Infrastructure hardening", "Secure code"],
     accent: "from-amber-500 to-orange-500",
   },
 ];

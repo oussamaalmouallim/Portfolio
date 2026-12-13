@@ -13,6 +13,8 @@ import {
   Globe,
   Terminal,
   ShieldCheck,
+  Lock,
+  HardDrive,
 } from "lucide-react";
 
 export default function ProfessionalProfile() {
@@ -21,19 +23,19 @@ export default function ProfessionalProfile() {
       name: "Automation & Workflows",
       icon: Workflow,
       color: "text-teal-400",
-      items: ["n8n", "REST API", "Fetch API", "CLI scripts", "Bash"],
+      items: ["n8n", "REST API", "Fetch API", "Webhooks", "Cron jobs", "CLI scripts", "Bash"],
     },
     {
       name: "Frontend",
       icon: Code2,
       color: "text-cyan-400",
-      items: ["React.js", "TypeScript", "Tailwind CSS", "HTML5", "CSS3", "Vite"],
+      items: ["React.js", "TypeScript", "Tailwind CSS", "HTML5", "CSS3", "Vite", "Vitest", "Testing Library"],
     },
     {
       name: "Backend",
       icon: Server,
       color: "text-indigo-400",
-      items: ["Node.js", "Express.js", "Flask", "Python", "REST API"],
+      items: ["Node.js", "Express.js", "Fastify", "Python", "FastAPI", "Flask", "REST API"],
     },
     {
       name: "AI & LLM Tooling",
@@ -42,6 +44,10 @@ export default function ProfessionalProfile() {
       items: [
         "Claude Code",
         "Ollama",
+        "LLM APIs",
+        "RAG",
+        "Embeddings",
+        "Vector search (pgvector)",
         "Prompt Engineering",
         "Google Generative AI API",
         "Agent Skills",
@@ -65,19 +71,49 @@ export default function ProfessionalProfile() {
       name: "Cloud & DevOps",
       icon: Cloud,
       color: "text-purple-400",
-      items: ["AWS", "GCP", "Docker", "Kubernetes", "CI/CD", "GitHub Actions", "GitLab CI"],
+      items: [
+        "AWS",
+        "GCP",
+        "Docker",
+        "Docker Compose",
+        "Kubernetes",
+        "CI/CD pipelines",
+        "GitHub Actions",
+        "GitLab CI",
+        "Multi-stage builds",
+        "Monitoring & health checks",
+      ],
+    },
+    {
+      name: "Hosting & Platforms",
+      icon: HardDrive,
+      color: "text-sky-400",
+      items: ["VPS", "Vercel", "Netlify", "Supabase", "Nginx", "Caddy"],
+    },
+    {
+      name: "Security",
+      icon: Lock,
+      color: "text-rose-400",
+      items: [
+        "OWASP Top 10",
+        "Authentication (JWT, sessions)",
+        "HTTPS/TLS",
+        "CORS",
+        "Secrets management",
+        "Injection prevention",
+      ],
     },
     {
       name: "Databases",
       icon: Database,
       color: "text-amber-400",
-      items: ["MongoDB", "Firebase", "MySQL", "Supabase", "DynamoDB", "Prisma"],
+      items: ["PostgreSQL", "pgvector", "SQLite", "MongoDB", "Firebase", "MySQL", "Supabase", "DynamoDB", "Prisma"],
     },
     {
       name: "Networks & Protocols",
       icon: Network,
       color: "text-emerald-400",
-      items: ["TCP/IP", "HTTP/S", "SSH", "Ethernet", "MODBUS", "CAN", "RS232/485"],
+      items: ["TCP/IP", "IPv4/IPv6", "HTTP/S", "SSH", "Reverse proxy", "Ethernet", "MODBUS", "CAN", "RS232/485"],
     },
     {
       name: "Industrial & Embedded",
@@ -136,7 +172,8 @@ export default function ProfessionalProfile() {
         </div>
         <p className="text-muted-foreground text-lg max-w-2xl">
           The stack I actually work with, grouped by domain: automation first, then the full-stack,
-          data and cloud layers around it, down to the industrial systems I started with.
+          data, cloud, hosting and security layers around it, down to the industrial systems I
+          started with.
         </p>
       </div>
 
