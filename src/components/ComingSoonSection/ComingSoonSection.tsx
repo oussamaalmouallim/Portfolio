@@ -50,11 +50,11 @@ const enDeveloppement: Produit[] = [
     stack: ["React", "TypeScript", "Fastify", "Prisma", "Zod", "TanStack Query"],
   },
   {
-    title: "Job-Get",
+    title: "LinkedAI",
     icon: Briefcase,
     accent: "from-sky-500 to-cyan-500",
     summary:
-      "A job-search assistant: it searches job boards from one screen, tailors the CV to each offer, finds LinkedIn contacts and tracks every application. French interface, built on the open-source JobOps.",
+      "A SaaS job-search platform: it searches job boards from one screen, tailors the CV to each offer, finds LinkedIn contacts and tracks every application. French interface, built on the open-source JobOps.",
     value: "The search, the tailored CV and the follow-up in one place, instead of scattered across boards and spreadsheets.",
     etape: "building",
     status: "In development",
