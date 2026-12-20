@@ -5,16 +5,17 @@ import { ComingSoonSection } from "@/components/ComingSoonSection/ComingSoonSect
 import { BusinessSection } from "@/components/BusinessSection/BusinessSection";
 import { InfrastructureSection } from "@/components/InfrastructureSection/InfrastructureSection";
 
-const PRODUITS = ["MySalary", "Job-Get", "TeachMe", "LucidNews", "ShopSnap", "PaperclipIT"];
+const PRODUITS = ["MySalary", "Job-Get", "TeachMe", "LucidNews", "ShopSnap", "PaperclipIT", "StackLLM Skills"];
 
 describe("Coming Soon", () => {
-  it("affiche les six produits en deux groupes", () => {
+  it("affiche les sept produits en trois groupes", () => {
     render(<ComingSoonSection />);
     for (const nom of PRODUITS) {
       expect(screen.getByRole("heading", { name: nom })).toBeInTheDocument();
     }
     expect(screen.getByRole("heading", { name: "In development" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Operational · hosting next" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Available" })).toBeInTheDocument();
   });
 
   it("ne contient aucun lien vers les dépôts privés", () => {

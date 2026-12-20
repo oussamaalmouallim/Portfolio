@@ -136,7 +136,7 @@ export const EducationSection = () => {
     degree: "Certifications",
     school: "Continuous learning",
     year: "Cloud, Data & Project Management",
-    badge: "4 Certificates",
+    badge: "5 Certificates",
     badgeIcon: Sparkles,
     badgeColor: "text-violet-400 bg-violet-500/10 border-violet-500/30",
     icon: Sparkles,
@@ -145,6 +145,7 @@ export const EducationSection = () => {
       "AWS Certified Cloud Practitioner",
       "Cloud Computing training — Microsoft Learn",
       "Python for Data Science, AI & Development",
+      "Machine Learning with Python — IBM",
       "Agile Project Management",
     ],
   };

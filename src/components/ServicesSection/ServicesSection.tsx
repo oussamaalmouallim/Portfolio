@@ -13,13 +13,13 @@ const services: Service[] = [
   {
     icon: Users,
     title: "Tools Teams Actually Use",
-    description: "Turning a small application into an internal tool a team adopts: intervention reporting, time tracking, training platforms — shipped, deployed and used every day.",
+    description: "Turning a small application into an internal tool a team adopts: built around its process, deployed and used every day.",
     highlight: true,
   },
   {
     icon: Code2,
     title: "Full-Stack Development",
-    description: "Web applications built end to end with React, TypeScript, Node.js, Express and Flask — from business calculation engines to secure training platforms.",
+    description: "Web applications built end to end with React, TypeScript, Node.js, Express and Flask — from business calculation engines to secure SaaS platforms.",
   },
   {
     icon: FileSpreadsheet,

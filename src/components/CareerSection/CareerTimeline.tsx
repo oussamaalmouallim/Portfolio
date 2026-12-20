@@ -46,7 +46,7 @@ const postes: Poste[] = [
     title: "Cloud & IoT Solutions Engineer",
     subtitle: "TIS Smart Home Maroc · Full-time — Casablanca",
     taches: [
-      "Full-stack management applications deployed on AWS and GCP: intervention reports, staff time tracking, interactive training platform with secured access.",
+      "Full-stack management applications deployed on AWS and GCP, with secured access.",
       "IoT programming and configuration (TIS, Akuvox).",
       "Customer technical support and cloud-based intervention management.",
     ],

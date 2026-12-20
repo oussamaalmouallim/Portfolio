@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   Newspaper,
   PlayCircle,
+  Puzzle,
   Rocket,
   Wallet,
   type LucideIcon,
@@ -16,9 +17,10 @@ import { requestDemo } from "@/lib/demo";
 /**
  * Où en est le produit, sans pourcentage ni date inventés :
  * - building : en cours de développement ;
- * - operational : il fonctionne, mais il n'est pas encore hébergé en ligne.
+ * - operational : il fonctionne, mais il n'est pas encore hébergé en ligne ;
+ * - available : disponible et utilisé aujourd'hui.
  */
-type Etape = "building" | "operational";
+type Etape = "building" | "operational" | "available";
 
 type Produit = {
   title: string;
@@ -42,7 +44,7 @@ const enDeveloppement: Produit[] = [
     icon: Wallet,
     accent: "from-emerald-500 to-teal-500",
     summary:
-      "A personal finance assistant built around the salary: what is left today, this week and this month, and when each savings goal will be reached.",
+      "A budgeting application built around the pay cycle: what is left today, this week and this month, and when each savings goal will be reached.",
     value:
       "Pay cycle, fixed costs, envelopes, debts, savings goals, a yearly view and a scenario simulator — each user with a private account.",
     etape: "building",
@@ -110,6 +112,20 @@ const operationnels: Produit[] = [
   },
 ];
 
+const disponibles: Produit[] = [
+  {
+    title: "StackLLM Skills",
+    icon: Puzzle,
+    accent: "from-cyan-500 to-sky-500",
+    summary:
+      "A library of 18 skills for Claude Code: frontend, quality and production, documentation and career. Each skill takes a whole task, from analysis to a checked deliverable.",
+    value: "A task that follows a rule is done once, then reused the next week.",
+    etape: "available",
+    status: "Available",
+    stack: ["Claude Code", "Python", "Node.js"],
+  },
+];
+
 const groupes = [
   {
     titre: "In development",
@@ -120,6 +136,11 @@ const groupes = [
     titre: "Operational · hosting next",
     texte: "They run today, and will go online once hosted.",
     produits: operationnels,
+  },
+  {
+    titre: "Available",
+    texte: "In use today.",
+    produits: disponibles,
   },
 ];
 
@@ -163,7 +184,7 @@ export const ComingSoonSection = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {groupe.produits.map((projet, j) => {
-              const i = g === 0 ? j : enDeveloppement.length + j;
+              const i = groupes.slice(0, g).reduce((n, gr) => n + gr.produits.length, 0) + j;
               const Icon = projet.icon;
               return (
                   <motion.div
@@ -236,7 +257,7 @@ export const ComingSoonSection = () => {
                             <span className="relative flex-1 h-[3px] rounded-full bg-muted/70 overflow-hidden">
                               <span
                                 className={`absolute inset-y-0 rounded-full bg-gradient-to-r ${projet.accent} animate-[soon-sweep_2.8s_ease-in-out_infinite] ${
-                                  projet.etape === "operational" ? "w-2/3" : "w-1/3"
+                                  projet.etape === "available" ? "w-full" : projet.etape === "operational" ? "w-2/3" : "w-1/3"
                                 }`}
                                 style={{ animationDelay: `${i * 0.35}s` }}
                               />

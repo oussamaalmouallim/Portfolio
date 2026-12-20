@@ -10,21 +10,21 @@ import {
 import { useLenis } from "lenis/react";
 import {
   ArrowUpRight,
-  BookOpen,
-  Building2,
   ChevronLeft,
   ChevronRight,
-  ClipboardList,
-  Clock,
-  ExternalLink,
   Github,
+  LayoutDashboard,
+  Newspaper,
+  PawPrint,
+  PlayCircle,
+  ShoppingBag,
   Target,
-  Workflow,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import { MagicCard } from "../lightswind/magic-card";
 import { GITHUB_URL } from "../../data/contact";
+import { requestDemo } from "@/lib/demo";
 import { useMobile } from "../../lib/use-mobile";
 
 /**
@@ -46,101 +46,75 @@ const PORTEE = 620;
  */
 const PART_PAUSE = 1 / 3;
 
-type ProjectLink = {
-  label: string;
-  href: string;
-  /** Dépôt GitHub ou démo en ligne : l'icône et le style du bouton en dépendent. */
-  kind: "github" | "demo";
-};
-
 type Project = {
   id: number;
   title: string;
   type: string;
-  /** Entreprise pour laquelle le projet a été réalisé, s'il y en a une. */
-  client?: string;
+  /** État réel du produit, affiché sur la carte. */
+  status: string;
   icon: LucideIcon;
   accent: string;
   objective: string;
   value: string;
   stack: string[];
-  /** Le premier lien est le bouton principal de la carte. */
-  links: ProjectLink[];
   flagship?: boolean;
 };
 
-const REPO = `${GITHUB_URL}/`;
-
+/** Sites livrés et produits StackLLM. Les dépôts sont privés : chaque carte propose une démo. */
 const projects: Project[] = [
   {
     id: 1,
-    title: "Job Automation & LinkedIn Scraper",
-    type: "AI SaaS · Automation",
-    icon: Workflow,
+    title: "H MODE",
+    type: "Client site · E-commerce",
+    status: "Delivered · hosting in progress",
+    icon: ShoppingBag,
     accent: "from-violet-500 to-purple-600",
     objective:
-      "Generate LinkedIn posts with AI, scrape profiles, find job offers and adapt cover letters.",
+      "Showcase site, online shop and admin for a premium clothing reseller in Casablanca.",
     value:
-      "One dashboard instead of hours of manual searching, fed by an n8n scraper.",
-    stack: ["React", "Node.js", "Prisma", "n8n", "OpenRouter"],
-    links: [
-      { label: "GitHub", href: `${REPO}job-automation-`, kind: "github" },
-      { label: "Live demo", href: "https://oussamaalmouallim.github.io/job-automation-/", kind: "demo" },
-    ],
+      "Orders confirmed on WhatsApp, paid on delivery, managed from the admin.",
+    stack: ["React", "TypeScript", "Tailwind", "Supabase"],
     flagship: true,
   },
   {
     id: 2,
-    title: "Employee Interventions Tracking System",
-    type: "Field operations",
-    client: "TIS",
-    icon: ClipboardList,
+    title: "Linda Pet Services",
+    type: "Client site · Showcase",
+    status: "Delivered · hosting in progress",
+    icon: PawPrint,
     accent: "from-sky-500 to-cyan-500",
     objective:
-      "Digitise on-site intervention reports: client, location, problem and outcome.",
+      "Showcase site and catalogue in dirhams for a pet shop and grooming salon.",
     value:
-      "Filled on site, saved to Supabase, exported to PDF or Excel — no more paper.",
-    stack: ["JavaScript", "Supabase", "jsPDF", "SheetJS"],
-    links: [
-      { label: "GitHub", href: `${REPO}Employee-interventions-tracking-system`, kind: "github" },
-      {
-        label: "Live demo",
-        href: "https://oussamaalmouallim.github.io/Employee-interventions-tracking-system/",
-        kind: "demo",
-      },
-    ],
-    flagship: true,
+      "A built-in admin to edit pages, products, services and articles.",
+    stack: ["Next.js", "TypeScript", "SQLite"],
   },
   {
     id: 3,
-    title: "TIS Official Platform",
-    type: "Training & documentation",
-    client: "TIS",
-    icon: BookOpen,
+    title: "LucidNews",
+    type: "StackLLM product · SaaS",
+    status: "Operational · not hosted yet",
+    icon: Newspaper,
     accent: "from-fuchsia-500 to-pink-500",
     objective:
-      "Train clients and technicians with home automation guides, tutorials and FAQ.",
+      "Tech and IT news monitoring that filters the noise and summarises in English and French.",
     value:
-      "Secure temporary access: a new code is emailed automatically every morning.",
-    stack: ["JavaScript", "Node.js", "Nodemailer", "Firebase"],
-    links: [
-      { label: "Platform", href: `${REPO}TIS-PLATFORM-OFFICIAL`, kind: "github" },
-      { label: "Access emails", href: `${REPO}tis-email-sendByMe`, kind: "github" },
-    ],
+      "Every story is labelled Confirmed, Reliable, Unverified or Rumour.",
+    stack: ["Python", "LLM APIs", "React", "Docker"],
+    flagship: true,
   },
   {
     id: 4,
-    title: "Employee Time Tracking System",
-    type: "Workforce management",
-    client: "TIS",
-    icon: Clock,
+    title: "PaperclipIT",
+    type: "StackLLM product · IT operations",
+    status: "Operational · not hosted yet",
+    icon: LayoutDashboard,
     accent: "from-emerald-500 to-teal-500",
     objective:
-      "Replace the physical time clock with geolocated clock-in on job sites.",
+      "Steer an IT team and its AI agents, built on the open-source Paperclip.",
     value:
-      "Live attendance per employee, synced to Supabase and Google Sheets.",
-    stack: ["JavaScript", "Supabase", "Geolocation", "Sheets"],
-    links: [{ label: "GitHub", href: `${REPO}Employee-TimeTracking-System-TIS-`, kind: "github" }],
+      "Projects, costs, app health and accesses in one place.",
+    stack: ["Node.js", "React", "TypeScript"],
   },
 ];
 
@@ -347,11 +321,9 @@ function ProjectCard({ project, index, glissement, measures, glisse, mobile, isA
               <span className="text-[10px] font-extrabold uppercase tracking-widest text-muted-foreground">
                 {project.type}
               </span>
-              {project.client && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-foreground/5 border border-foreground/10 text-[10px] font-bold uppercase tracking-widest text-foreground/80">
-                  <Building2 className="w-3 h-3" /> Built for {project.client}
-                </span>
-              )}
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-foreground/5 border border-foreground/10 text-[10px] font-bold uppercase tracking-widest text-foreground/80">
+                {project.status}
+              </span>
             </div>
             <h3 className="text-xl md:text-[1.7rem] font-extrabold tracking-tight text-foreground mt-1.5 leading-tight">
               {project.title}
@@ -401,30 +373,18 @@ function ProjectCard({ project, index, glissement, measures, glisse, mobile, isA
             ))}
           </div>
 
-          {/* Liens : le premier est le bouton principal, les suivants restent
-              discrets — chacun mène au bon dépôt ou à la bonne démo. */}
+          {/* Dépôt privé : la carte propose une démo, préparée dans le formulaire de contact. */}
           <div className="relative z-10 flex flex-wrap gap-2">
-            {project.links.map((lien, i) => {
-              const LienIcon = lien.kind === "github" ? Github : ExternalLink;
-              return (
-                <a
-                  key={lien.href}
-                  href={lien.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} — ${lien.label}`}
-                  className={
-                    i === 0
-                      ? "inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap min-w-[8.5rem] h-11 px-5 rounded-full bg-primary text-primary-foreground text-sm font-bold shadow-[0_0_20px_rgba(139,92,246,0.25)] hover:shadow-[0_0_30px_rgba(139,92,246,0.45)] hover:-translate-y-0.5 transition-all"
-                      : "inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap min-w-[8.5rem] h-11 px-5 rounded-full glass-panel border border-foreground/15 text-foreground text-sm font-bold hover:text-primary hover:border-primary/40 hover:-translate-y-0.5 transition-all"
-                  }
-                >
-                  <LienIcon className="w-4 h-4" />
-                  {lien.label}
-                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-              );
-            })}
+            <button
+              type="button"
+              onClick={() => requestDemo(project.title)}
+              aria-label={`${project.title} — Request a demo`}
+              className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap min-w-[8.5rem] h-11 px-5 rounded-full bg-primary text-primary-foreground text-sm font-bold shadow-[0_0_20px_rgba(139,92,246,0.25)] hover:shadow-[0_0_30px_rgba(139,92,246,0.45)] hover:-translate-y-0.5 transition-all cursor-pointer"
+            >
+              <PlayCircle className="w-4 h-4" />
+              Request a demo
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
           </div>
         </div>
       </MagicCard>
@@ -511,7 +471,7 @@ export const ProjectsSection = () => {
               Featured <span className="text-gradient-primary">Projects</span>
             </h2>
             <p className="text-muted-foreground text-center md:text-left max-w-2xl text-base md:text-lg">
-              Real tools built for real work — three of them for TIS, my former company.
+              Client sites I delivered and StackLLM products, each with its real status.
               Keep scrolling — they come to you one by one.
             </p>
           </div>

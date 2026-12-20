@@ -156,7 +156,7 @@ export const HeroSection = () => {
             <HangingIdCard
               name="Oussama Al Mouallim El Kanouni"
               role="Full-Stack & DevOps Engineer · AI & LLM"
-              badgeId="OAMEK-CLOUD-AI"
+              badgeId="OAMEK-FULLSTACK-DEVOPS"
               accentColor="#8b5cf6"
               ropeLength={70}
               ropeColor="#27272a"

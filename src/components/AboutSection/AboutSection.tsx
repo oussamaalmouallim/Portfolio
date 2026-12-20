@@ -4,8 +4,8 @@ import { Award, Cpu, FolderKanban, Layout } from "lucide-react";
 const stats = [
   { icon: <Layout className="w-6 h-6" />, label: "Years Experience", value: "2+" },
   { icon: <Cpu className="w-6 h-6" />, label: "Technologies", value: "40+" },
-  { icon: <Award className="w-6 h-6" />, label: "Certifications", value: "4" },
-  { icon: <FolderKanban className="w-6 h-6" />, label: "Projects Completed", value: "8" },
+  { icon: <Award className="w-6 h-6" />, label: "Certifications", value: "5" },
+  { icon: <FolderKanban className="w-6 h-6" />, label: "StackLLM Products", value: "9" },
 ];
 
 export const AboutSection = () => {
