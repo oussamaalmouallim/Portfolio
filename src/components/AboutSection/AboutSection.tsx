@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Award, Cpu, FolderKanban, Layout } from "lucide-react";
 
 const stats = [
-  { icon: <Layout className="w-6 h-6" />, label: "Years Experience", value: "1+" },
+  { icon: <Layout className="w-6 h-6" />, label: "Years Experience", value: "2+" },
   { icon: <Cpu className="w-6 h-6" />, label: "Technologies", value: "40+" },
   { icon: <Award className="w-6 h-6" />, label: "Certifications", value: "4" },
   { icon: <FolderKanban className="w-6 h-6" />, label: "Projects Completed", value: "8" },
@@ -21,12 +21,12 @@ export const AboutSection = () => {
         <div className="flex-1 space-y-8">
           <div className="space-y-5">
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
-              Bridging <span className="text-gradient-primary">Web, Cloud &amp; Automation</span>
+              Bridging <span className="text-gradient-primary">Full-Stack, DevOps &amp; AI</span>
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              I&apos;m a versatile software engineer based in Casablanca, Morocco, combining full-stack
-              development, cloud computing and DevOps with the ability to create innovative solutions
-              powered by AI automation.
+              I&apos;m a full-stack and DevOps engineer based in Casablanca, Morocco. I build web and SaaS
+              applications, LLM features with RAG, and the Linux and cloud infrastructure that runs them,
+              from the specification to a secure service in production.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
               I hold a specialized Master&apos;s degree in Electronics, Electrotechnics, Automation and
@@ -34,9 +34,9 @@ export const AboutSection = () => {
               at every level, from the university diploma up to the Master&apos;s.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Today I build full-stack web applications, AI-assisted automation pipelines and cloud
-              deployments — from PDF and Excel processing engines to no-code workflows and integrations
-              with generative AI models.
+              Full time at Melko Energie, a legal consulting firm, I build software solutions based on
+              French legal data. Part time, I run StackLLM, the digital services company I founded, where
+              I design and build SaaS solutions, web applications and AI tools.
             </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
               I also run what the code runs on: at work I manage VPS hosting and platforms such as Vercel

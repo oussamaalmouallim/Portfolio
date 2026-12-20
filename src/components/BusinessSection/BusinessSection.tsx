@@ -76,15 +76,15 @@ export const BusinessSection = () => {
 
         <div className="relative z-10 text-center">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-xs font-extrabold uppercase tracking-widest text-primary mb-5 shadow-sm">
-            <Rocket className="w-3.5 h-3.5" /> My own business
+            <Rocket className="w-3.5 h-3.5" /> Founder · Part-time · Since 05/2026
           </span>
           <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-5">
             Stack<span className="text-gradient-primary">LLM</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
-            StackLLM is my own organisation: the software I design and build for individuals,
-            freelancers and companies. It is separate from the projects I delivered for the companies
-            I worked for — here, the products are mine.
+            StackLLM is the digital services company I founded and run part-time. I design, build and
+            deploy SaaS solutions, web applications and AI tools, for businesses and for my own
+            products. It is separate from my full-time job — here, the products are mine.
           </p>
         </div>
 

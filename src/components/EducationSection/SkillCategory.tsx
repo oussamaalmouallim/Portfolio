@@ -29,7 +29,7 @@ export default function ProfessionalProfile() {
       name: "Frontend",
       icon: Code2,
       color: "text-cyan-400",
-      items: ["React.js", "TypeScript", "Tailwind CSS", "HTML5", "CSS3", "Vite", "Vitest", "Testing Library"],
+      items: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "HTML5", "CSS3", "Vite", "Vitest", "Testing Library"],
     },
     {
       name: "Backend",
@@ -49,7 +49,6 @@ export default function ProfessionalProfile() {
         "Embeddings",
         "Vector search (pgvector)",
         "Prompt Engineering",
-        "Google Generative AI API",
         "Agent Skills",
       ],
     },
@@ -74,6 +73,7 @@ export default function ProfessionalProfile() {
       items: [
         "AWS",
         "GCP",
+        "Linux",
         "Docker",
         "Docker Compose",
         "Kubernetes",
@@ -88,7 +88,7 @@ export default function ProfessionalProfile() {
       name: "Hosting & Platforms",
       icon: HardDrive,
       color: "text-sky-400",
-      items: ["VPS", "Vercel", "Netlify", "Supabase", "Nginx", "Caddy"],
+      items: ["VPS", "Vercel", "Netlify", "Cloudflare Pages", "Supabase", "Neon", "Nginx", "Caddy"],
     },
     {
       name: "Security",
@@ -107,7 +107,7 @@ export default function ProfessionalProfile() {
       name: "Databases",
       icon: Database,
       color: "text-amber-400",
-      items: ["PostgreSQL", "pgvector", "SQLite", "MongoDB", "Firebase", "MySQL", "Supabase", "DynamoDB", "Prisma"],
+      items: ["PostgreSQL", "pgvector", "SQLite", "MongoDB", "Firebase", "MySQL", "Supabase", "Neon", "Prisma"],
     },
     {
       name: "Networks & Protocols",
@@ -128,21 +128,20 @@ export default function ProfessionalProfile() {
   const tools = [
     { name: "VS Code", color: "text-sky-400 border-sky-500/30 bg-sky-500/10" },
     { name: "Cursor", color: "text-fuchsia-400 border-fuchsia-500/30 bg-fuchsia-500/10" },
-    { name: "MATLAB", color: "text-orange-400 border-orange-500/30 bg-orange-500/10" },
-    { name: "AutoCAD", color: "text-rose-400 border-rose-500/30 bg-rose-500/10" },
+    { name: "Git", color: "text-orange-400 border-orange-500/30 bg-orange-500/10" },
+    { name: "GitHub", color: "text-rose-400 border-rose-500/30 bg-rose-500/10" },
     { name: "Firebase CLI", color: "text-amber-400 border-amber-500/30 bg-amber-500/10" },
     { name: "Google Cloud SDK", color: "text-purple-400 border-purple-500/30 bg-purple-500/10" },
     { name: "Git Bash", color: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10" },
   ];
 
   const standards = [
+    "System Design",
+    "Agile Scrum",
+    "V-Model",
     "ISO 26262",
     "ASPICE",
     "AUTOSAR",
-    "MBD",
-    "V-Model",
-    "Gantt Project",
-    "Agile Scrum",
   ];
 
   const languages = [

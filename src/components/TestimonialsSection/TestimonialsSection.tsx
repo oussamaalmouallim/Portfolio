@@ -8,7 +8,7 @@ const TestimonialsSection = () => {
       initials: "ME",
       role: "Full-Stack & AI Automation Engineer",
       content:
-        "Built full-stack applications that turn complex business calculations into automated workflows — combining custom calculation engines, data processing, AI, and intuitive web interfaces.",
+        "Builds software solutions based on French legal data for a legal consulting firm — React and Next.js interfaces, Node.js and FastAPI back ends, LLM and RAG features, deployed and secured on VPS.",
     },
     {
       company: "TIS Smart Home Maroc",

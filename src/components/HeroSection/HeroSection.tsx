@@ -80,7 +80,7 @@ export const HeroSection = () => {
             </div>
 
             <p className="text-xl md:text-2xl font-semibold text-foreground/80 tracking-tight mt-1">
-              Cloud Solutions &amp; AI Automation Engineer
+              Full-Stack &amp; DevOps Engineer · AI &amp; LLM
             </p>
           </motion.div>
 
@@ -90,8 +90,8 @@ export const HeroSection = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.8 }}
           >
-            What if the work your team repeats every day could run itself? 
-            I build the systems that make it happen — AI, automation and full-stack software working as one.
+            From the specification to a secure service in production: web and SaaS applications,
+            LLM features with RAG, n8n automation, and the Linux, Docker and cloud infrastructure that runs them.
           </motion.p>
 
           <motion.div
@@ -155,7 +155,7 @@ export const HeroSection = () => {
           <div className="relative z-10">
             <HangingIdCard
               name="Oussama Al Mouallim El Kanouni"
-              role="Cloud Solutions & AI Automation Engineer"
+              role="Full-Stack & DevOps Engineer · AI & LLM"
               badgeId="OAMEK-CLOUD-AI"
               accentColor="#8b5cf6"
               ropeLength={70}
@@ -197,7 +197,7 @@ export const HeroSection = () => {
                   <div className="grid grid-cols-2 gap-2.5 w-full text-left bg-muted/40 p-3 rounded-xl border border-border/50">
                     <div>
                       <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">Specialty</span>
-                      <span className="font-bold text-foreground text-xs">Automation, n8n &amp; DevOps</span>
+                      <span className="font-bold text-foreground text-xs">Full-Stack, DevOps &amp; AI</span>
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">Location</span>
@@ -205,7 +205,7 @@ export const HeroSection = () => {
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">Experience</span>
-                      <span className="font-bold text-foreground text-xs">1+ Years</span>
+                      <span className="font-bold text-foreground text-xs">2+ Years</span>
                     </div>
                     <div>
                       <span className="text-muted-foreground block text-[9px] uppercase tracking-widest font-bold">Languages</span>

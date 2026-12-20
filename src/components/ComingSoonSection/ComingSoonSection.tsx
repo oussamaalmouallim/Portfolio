@@ -50,7 +50,7 @@ const enDeveloppement: Produit[] = [
     stack: ["React", "TypeScript", "Fastify", "Prisma", "Zod", "TanStack Query"],
   },
   {
-    title: "LinkedAI",
+    title: "Job-Get",
     icon: Briefcase,
     accent: "from-sky-500 to-cyan-500",
     summary:
@@ -98,7 +98,7 @@ const operationnels: Produit[] = [
     stack: ["TypeScript", "Docker", "yt-dlp", "instaloader"],
   },
   {
-    title: "IT Hub",
+    title: "PaperclipIT",
     icon: LayoutDashboard,
     accent: "from-violet-500 to-purple-600",
     summary:

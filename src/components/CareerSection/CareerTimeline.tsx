@@ -1,5 +1,5 @@
 import { ScrollTimeline } from "../lightswind/scroll-timeline";
-import { BrainCircuit, Car, Cloud, Cpu, Wrench } from "lucide-react";
+import { BrainCircuit, Car, Cloud, Cpu, Rocket, Wrench } from "lucide-react";
 import type { ReactNode } from "react";
 
 type Poste = {
@@ -14,33 +14,41 @@ type Poste = {
 
 const postes: Poste[] = [
   {
-    year: "03/2025 – Present",
-    title: "Full-Stack & AI Automation Engineer",
-    subtitle: "Melko Energie — Casablanca",
+    year: "05/2026 – Present",
+    title: "Founder & Software Engineer",
+    subtitle: "StackLLM · Digital services · Part-time",
     taches: [
-      "Full-stack development of a web app automating calculation (React, Node.js, Python).",
-      "Engineering of PDF and Excel processing pipelines (pandas, OpenPyXL, pdfplumber).",
-      "Weekly development of automation micro-pipelines (n8n, REST APIs).",
-      "Integration of AI models: Claude Code & Ollama.",
-      "Development of LLM applications with retrieval-augmented generation (RAG): embeddings and vector search on PostgreSQL (pgvector).",
-      "End-to-end ownership of our apps: from reading the specification to development (REST APIs with FastAPI and Fastify), DevOps and CI/CD pipelines.",
-      "Hosting and operation: VPS servers managed in-house, Docker containers behind Nginx and Caddy reverse proxies (HTTPS), Vercel (PaaS), Supabase with PostgreSQL (BaaS).",
-      "Security of the infrastructure and the code, built on a foundation in cybersecurity (OWASP Top 10): authentication, sessions, CORS, secrets management.",
-      "Team stand-ups and technical reviews.",
+      "Digital services company that I founded and run part-time.",
+      "Design, development and deployment of SaaS solutions, web applications and AI tools, for businesses and for my own products.",
+      "Client websites: H MODE and Linda Pet Services, delivered, hosting in progress.",
+      "Own products: LucidNews, ShopSnap and PaperclipIT operational, not hosted yet; MySalary, Job-Get and TeachMe in development; StackLLM Skills available.",
     ],
-    technos: ["React", "Node.js", "Python", "FastAPI", "n8n", "Claude AI", "RAG", "pgvector", "Docker", "Nginx", "Vercel", "Supabase", "PostgreSQL"],
+    icon: <Rocket className="h-4 w-4 mr-2 text-primary" />,
+  },
+  {
+    year: "03/2026 – Present",
+    title: "Full-Stack & AI Automation Engineer",
+    subtitle: "Melko Energie · Legal consulting · Full-time — Casablanca",
+    taches: [
+      "Legal consulting firm: I build software solutions based on French legal data.",
+      "Full-Stack: React, Next.js and TypeScript on the front end; Node.js and FastAPI on the back end.",
+      "AI: LLM and retrieval-augmented generation (RAG) features, embeddings and vector search.",
+      "DevOps: VPS deployments, containers, reverse proxy with HTTPS, CI/CD.",
+      "Security: Authentication, CORS, secret management, OWASP Top 10.",
+      "Automation: PDF and Excel pipelines, n8n workflows connected to APIs.",
+      "Team: AI-assisted development, stand-ups and technical reviews.",
+    ],
+    technos: ["React", "Next.js", "TypeScript", "Node.js", "FastAPI", "LLM", "RAG", "CI/CD", "n8n"],
     icon: <BrainCircuit className="h-4 w-4 mr-2 text-primary" />,
   },
   {
     year: "01/2025 – 01/2026",
     title: "Cloud & IoT Solutions Engineer",
-    subtitle: "TIS Smart Home Maroc — Casablanca",
+    subtitle: "TIS Smart Home Maroc · Full-time — Casablanca",
     taches: [
-      "Full-stack development and cloud deployment of management applications (AWS, GCP).",
-      "Intervention reporting system and personnel time tracking.",
-      "Interactive training platform with secure access.",
-      "Programming and configuration of TIS and Akuvox platforms.",
-      "Client technical support and cloud-based intervention management.",
+      "Full-stack management applications deployed on AWS and GCP: intervention reports, staff time tracking, interactive training platform with secured access.",
+      "IoT programming and configuration (TIS, Akuvox).",
+      "Customer technical support and cloud-based intervention management.",
     ],
     technos: ["AWS", "GCP", "TIS", "Akuvox"],
     icon: <Cloud className="h-4 w-4 mr-2 text-primary" />,
@@ -50,30 +58,30 @@ const postes: Poste[] = [
     title: "Automotive Engineer — Final-Year Internship",
     subtitle: "Capgemini Engineering — Casablanca",
     taches: [
-      "Direct writing of STELLANTIS documentation.",
-      "Internal verification of the provided documents.",
-      "Real-time driver monitoring system built with AI.",
+      "Writing and verification of Stellantis technical documentation.",
+      "Real-time AI driver-monitoring system.",
+      "Work within ISO 26262, ASPICE and AUTOSAR frameworks.",
     ],
-    technos: ["Python", "MediaPipe", "AI"],
+    technos: ["ISO 26262", "ASPICE", "AUTOSAR"],
     icon: <Car className="h-4 w-4 mr-2 text-primary" />,
   },
   {
-    year: "02/2022 – 07/2022",
-    title: "Specialized Technician — Final-Year Internship",
+    year: "02/2022 – 06/2022",
+    title: "Automation Technician — Final-Year Internship",
     subtitle: "STMicroelectronics — Casablanca",
     taches: [
       "Automation and supervision of a vacuum pumping system.",
-      "Siemens S7-1200 PLC and HMI programming (TIA Portal v16).",
+      "PLC and HMI programming on Siemens S7-1200 (TIA Portal V16).",
     ],
-    technos: ["Siemens S7-1200", "TIA Portal v16", "HMI"],
+    technos: ["Siemens S7-1200", "TIA Portal V16", "HMI"],
     icon: <Cpu className="h-4 w-4 mr-2 text-primary" />,
   },
   {
     year: "08/2021 – 09/2021",
-    title: "Engineering Internship",
+    title: "Internship",
     subtitle: "Azur Ascenseurs — Casablanca",
     taches: [
-      "Assembly of semiconductor components on elevator control boards.",
+      "Assembly of components on elevator control boards.",
     ],
     icon: <Wrench className="h-4 w-4 mr-2 text-primary" />,
   },
@@ -119,7 +127,7 @@ export const CareerTimeline = () => {
       <ScrollTimeline
         events={careerEvents}
         title="Professional Experience"
-        subtitle="From industrial automation and electronics to full-stack, cloud and AI automation engineering"
+        subtitle="From industrial automation and electronics to full-stack, DevOps and AI engineering"
         animationOrder="staggered"
         cardAlignment="alternating"
         cardVariant="elevated"

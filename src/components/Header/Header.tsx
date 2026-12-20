@@ -99,7 +99,7 @@ export default function Header() {
                   Oussama Al Mouallim
                 </span>
                 <span className="text-[9px] font-bold text-muted-foreground tracking-widest uppercase mt-0.5">
-                  Cloud &amp; AI Automation
+                  Full-Stack &amp; DevOps
                 </span>
               </div>
             </a>

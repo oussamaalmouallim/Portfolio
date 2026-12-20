@@ -7,9 +7,9 @@ import { EMAIL_URL, GITHUB_URL, LINKEDIN_URL, WHATSAPP_URL } from "../../data/co
 export const Footer = () => {
   const morphingTexts = [
     "Full-Stack Developer",
-    "AI Automation Engineer",
-    "Cloud & DevOps",
-    "Problem Solver",
+    "DevOps Engineer",
+    "AI & LLM",
+    "Founder of StackLLM",
     "Oussama Al Mouallim",
   ];
 
@@ -67,7 +67,7 @@ export const Footer = () => {
                 Oussama Al Mouallim El Kanouni
               </span>
               <span className="text-[10px] font-bold text-muted-foreground tracking-widest uppercase mt-0.5">
-                Cloud Solutions &amp; AI Automation Engineer
+                Full-Stack &amp; DevOps Engineer · AI &amp; LLM
               </span>
             </div>
           </div>
