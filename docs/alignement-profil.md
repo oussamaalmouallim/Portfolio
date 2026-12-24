@@ -92,13 +92,14 @@ Le CV garde sa version courte pour tenir sur une page. Le portfolio et LinkedIn 
 - **Catégories** : ShopSnap est un outil e-commerce, pas un outil d'IA. Job-Get est une plateforme SaaS, pas un assistant.
 - **Honnêteté** : aucun produit n'est présenté comme en ligne ou en production tant qu'il ne l'est pas, et aucune date de lancement n'est donnée.
 - **Projets mis en avant** : H MODE, Linda Pet Services, LucidNews et PaperclipIT, avec une démo sur demande au lieu d'un lien vers le code.
+- **Projets académiques** : ils restent uniquement sur LinkedIn, avec la mention « Academic project ». Ils ne vont pas dans le CV.
 
-## 8. État d'application (2026-12-20)
+## 8. État d'application (2026-12-21)
 
 | Source | État |
 |---|---|
 | Portfolio | Aligné |
 | Site StackLLM | Aligné et mis en ligne |
 | README de l'organisation StackLLM | Aligné |
-| CV (V9) | Aligné |
-| LinkedIn | À faire, dans une session dédiée, à partir de ce fichier |
+| CV | Aligné |
+| LinkedIn | Aligné |
